@@ -97,6 +97,8 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 @keyframes cntDown{30%{transform:scale(.82);background:rgba(255,90,78,.6)}}
 @keyframes pulse{50%{transform:scale(1.15)}}
 .slot{position:relative}
+.slot.fancy{border-color:var(--c)}.slot.fancy:not(.sel){border-color:rgba(236,232,220,.12);border-color:color-mix(in srgb,var(--c) 55%,#303235)}
+.slot.fancy::before{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 1px #000)}
 .slot .took{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #303235}
 #info .tk{color:#ffb3a8;font-weight:700}
 .warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(255,90,78,.12);border:1px solid rgba(255,90,78,.35);color:#f1d6d2;font-size:15px;line-height:1.35}
@@ -106,19 +108,34 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 #menuBtn{width:44px;height:44px;border-radius:10px;border:2px solid rgba(236,232,220,.2);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
 #menuBtn span,#menuBtn span::before,#menuBtn span::after{display:block;width:18px;height:2.5px;background:var(--paint);border-radius:2px;position:relative;content:''}
 #menuBtn span::before{position:absolute;top:-6px}#menuBtn span::after{position:absolute;top:6px}
+.wordbox{position:relative;flex:none}#twice{position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);font-weight:800;font-size:12px;line-height:1;color:#17181a;background:var(--yellow);border-radius:99px;padding:3px 8px;white-space:nowrap}#twice:empty{display:none}
+#coach{display:grid;max-width:560px;margin:9px auto 0}#coach:empty{display:none}
+.card-in{background:#26282b;border:2px solid rgba(245,197,24,.55);border-radius:12px;padding:7px 12px 9px;font-size:15px;line-height:1.3}.card-in b{font-size:18px;line-height:1.2}.card-in p{margin:2px 0 0;color:#dcd8cd}
+.card-in.try p{color:#ffe28a}.card-in.good{border-color:#7ee08a}.card-in.good b{color:#a5f0ae}.card-in.good .skip{visibility:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between}.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:5px;background:rgba(236,232,220,.22)}.dots .done{background:#7ee08a}.dots .now{background:var(--yellow);width:24px}
+.skip{border:0;background:none;color:#b9bbbe;font-weight:800;font-size:14px;line-height:1;padding:9px 0 9px 24px;margin:-5px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.skip:focus-visible{outline:3px solid var(--blue);border-radius:6px}
+body.lesson .cnt,body.lesson #oppSty,body.lesson .bagct,body.lesson:not(.teach-power) #hand,body.lesson:not(.teach-power):not(.teach-spin) .spinpad,body.lesson.teach-tap #info{visibility:hidden}
+body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{min-height:54px}
+@media (max-height:480px) and (min-width:600px){#coach{position:absolute;left:max(10px,var(--sal));top:calc(var(--sat) + 60px);width:min(260px,28vw);margin:0;font-size:14px}.card-in{font-size:14px;line-height:1.25}
+#hudBottom#hudBottom{background:none;padding-top:0;padding-bottom:calc(var(--sab) + 12px)}#hudBottom .inner.inner{max-width:none;display:flex;align-items:flex-end;justify-content:space-between}
+#hudBottom .top.top.top{width:min(260px,28vw);min-height:0}#info#info{background:rgba(29,30,32,.86);border-radius:10px;padding:7px 10px 8px;min-height:0}
+.hand-row.hand-row{width:min(260px,28vw);flex-wrap:wrap;justify-content:flex-end;gap:12px;padding-bottom:12px}#hand#hand{flex:0 0 100%;flex-wrap:wrap;gap:4px;justify-content:flex-end}#hand .slot{flex:0 0 43px}
+#shotBar#shotBar{left:auto;width:min(260px,28vw);flex-wrap:wrap;align-content:flex-end;top:auto}#shotBar #spinBox{order:-1;flex:0 0 100%;width:auto}}
 </style>
 <div id="hudTop" data-turn="p">
   <div class="hud-row">
     <button id="menuBtn" aria-label="Pause menu"><span></span></button>
     <span class="who p" id="youLbl"><span class="nm">You</span><span class="cr"><em class="cnt" id="youCnt"></em></span></span>
-    <div class="word" id="word" aria-label="GUMBALL score"></div>
+    <div class="wordbox"><div class="word" id="word" aria-label="GUMBALL score"></div><span id="twice"></span></div>
     <span class="who o"><span class="nm" id="oppName">Opponent</span><span class="cr"><em class="cnt" id="oppCnt"></em></span></span>
     <div id="oppFace"></div>
     <span class="sty" id="oppSty"></span>
   </div>
+  <div id="coach" aria-live="polite"></div>
 </div>
 
 <style>
+#hudBottom{pointer-events:none}#info,.slot,.spinpad,#shotBar>*,#dropBtn{pointer-events:auto}
 #hudBottom{bottom:0;padding:16px max(10px,var(--sar)) calc(var(--sab) + 18px) max(10px,var(--sal));background:linear-gradient(rgba(29,30,32,0),#1d1e20 28%)}
 #hudBottom .inner{max-width:560px;margin:0 auto}
 #info{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-height:46px;padding:4px 4px 8px;cursor:pointer;line-height:1.25}
@@ -133,6 +150,9 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 #bigPad::before,#bigPad::after{content:'';position:absolute;background:rgba(0,0,0,.16)}#bigPad::before{left:50%;top:9%;bottom:9%;width:1.5px}#bigPad::after{top:50%;left:9%;right:9%;height:1.5px}
 #bigPad i{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);left:calc(50% - 19px + var(--x,0) * 42px);top:calc(50% - 19px - var(--y,0) * 42px);z-index:1}
 @keyframes held{from{transform:translateY(8px);opacity:0}}
+#dropBtn{position:absolute;bottom:-3px;width:140px;min-height:60px;display:none;z-index:1;background:#4a4d52;font-size:18px;touch-action:none}#dropBtn.show{display:inline-flex;animation:held .16s ease-out .04s both}#dropBtn.left{left:0}#dropBtn.right{right:0}
+#dropBtn.on{background:var(--red);color:#fff;box-shadow:0 4px 0 #6f1c16,0 0 0 7px rgba(255,90,78,.3)}#dropBtn .ic{stroke-width:2.6}
+#hand{transition:opacity .15s}#hudBottom.pulling .slot.sel{transform:none}#hudBottom.pulling #hand,#hudBottom.pulling.far .spinpad{opacity:.28}
 .hand-row{display:flex;align-items:center;gap:8px}
 #hand{display:flex;gap:8px;flex:1;justify-content:center}
 .slot{flex:1 1 0;max-width:64px;aspect-ratio:1;border-radius:12px;border:2px solid rgba(236,232,220,.12);background:#303235;display:grid;place-items:center;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s;padding:0}
@@ -156,6 +176,7 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
       <div class="spinpad" id="spinPad" role="slider" aria-label="Spin: drag to set, double-tap to clear"><i id="spinDot"></i><span id="spinLbl">spin</span></div>
     </div>
     <div id="shotBar"><button class="btn" id="cancelBtn">Cancel</button><div id="spinBox"><div id="bigPad" role="slider" aria-label="Spin: drag the dot, double-tap to clear"><i></i></div><span id="spinSay"></span></div><button class="btn go" id="shootBtn">Shoot</button></div>
+    <button class="btn" id="dropBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancel</button>
   </div>
 </div>
 
@@ -169,7 +190,7 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
 #toast{position:fixed;left:50%;bottom:calc(var(--sab) + 20px);transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--paint);color:#15171c;font-weight:800;padding:8px 16px;border-radius:6px;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#toast{display:flex;align-items:center;gap:12px;width:max-content;line-height:1.25}#toast button{border:0;border-radius:6px;background:#15171c;color:var(--paint);font-weight:800;min-height:36px;padding:0 14px;cursor:pointer}#toast.show.can{pointer-events:auto;padding:6px 6px 6px 16px}
+#toast{display:flex;align-items:center;gap:12px;width:max-content;line-height:1.25}#toast button{border:0;white-space:nowrap;border-radius:6px;background:#15171c;color:var(--paint);font-weight:800;min-height:36px;padding:0 14px;cursor:pointer}#toast.show.can{pointer-events:auto;padding:6px 6px 6px 16px}
 </style>
 <style>
 #tip{position:absolute;left:0;top:0;z-index:4;width:max-content;max-width:min(270px,calc(100vw - 20px));visibility:hidden;pointer-events:none;background:#26282b;color:var(--paint);border-radius:12px;padding:10px 13px 11px;font-size:14.5px;line-height:1.32;box-shadow:0 8px 26px rgba(0,0,0,.6)}
@@ -177,10 +198,14 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 #tip b{font-size:18px;line-height:1.1}#tip p{margin:4px 0 0}#tip .nt{color:#ffe28a}#tip .go{color:var(--dim);font-size:13px}
 #tip .own{display:flex;align-items:center;gap:7px;font-weight:800;margin:3px 0 0}#tip .own i{width:15px;height:15px;border-radius:50%;flex:none}.own.p{color:var(--blue)}.own.p i{border:2.5px solid var(--blue)}.own.o{color:#ff9a86}.own.o i{border:2.5px dashed var(--red)}
 #tip::after{content:'';position:absolute;left:calc(var(--ax,50%) - 8px);bottom:-9px;border:8px solid transparent;border-bottom:0;border-top-color:#26282b;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}#tip.below::after{bottom:auto;top:-9px;border:8px solid transparent;border-top:0;border-bottom-color:#26282b}
+#ghost{position:absolute;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s}#ghost.show{opacity:1}
+#ghost svg{position:absolute;left:-17px;top:-5px;width:52px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));transform-origin:17px 5px;transition:transform .12s}#ghost.down svg{transform:scale(.88)}
+#ghost::before{content:'';position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;border:3px solid #fff;opacity:0;transform:scale(.4);transition:transform .25s,opacity .25s}#ghost.down::before{opacity:.85;transform:none}
 .how .own{display:inline-flex;vertical-align:-3px;margin-right:3px}.how .own i{display:inline-block;width:14px;height:14px;border-radius:50%}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin:4px 0 12px}.plist>div{background:var(--card);border-radius:10px;padding:5px 3px 7px;text-align:center;font-size:12px;font-weight:700;line-height:1.15}.plist .tw{height:46px}.plist small{display:block;color:var(--dim);font-weight:600}.plist .rest{opacity:.62}
 </style>
 <div id="tip" role="status"></div>
+<div id="ghost" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M9 8a4.200 4.200 0 0 1 8.400 0V20.500a3.600 3.600 0 0 1 7 .8a3.500 3.500 0 0 1 6.600 1.400a3.300 3.300 0 0 1 5.600 2.300V34c0 7.500-5 12-12.500 12h-3c-5 0-8-2-11-6L3.200 30.500a3.500 3.500 0 0 1 5.800-3.900Z" fill="#fff" stroke="#17181a" stroke-width="2.400" stroke-linejoin="round"/><path d="M17.400 20.500V27M24.400 21.300V27M31 22.700V27" stroke="#17181a" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div id="banner" aria-live="polite"></div>
 <div id="callout" aria-hidden="true"></div>
 
@@ -199,6 +224,7 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 .logo{font:400 clamp(48px,15vw,78px)/1 'Bungee','Barlow',sans-serif;margin:3vh 0 6px;color:var(--yellow);text-shadow:4px 5px 0 #121314}
 .sub{margin:0 auto;max-width:32ch;text-wrap:balance;color:#dcd8cd;font-size:17px;line-height:1.35}
 .menu{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:44vh}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair .btn{padding-left:8px;padding-right:8px}
 .cloud-note{min-height:20px;margin:8px 0 0;color:var(--dim);font-size:14px}
 </style>
 <style>
@@ -224,6 +250,7 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 .their{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:7px;margin:0 0 14px;background:var(--card);border-radius:10px}
 .their li{height:37px;display:grid;place-items:center;border-radius:8px}
 .their li.yours{background:rgba(92,200,255,.16);box-shadow:0 0 0 2px var(--blue) inset}
+.nudge{background:rgba(245,197,24,.1);border:1.5px solid rgba(245,197,24,.45);border-radius:12px;padding:10px 12px;margin-bottom:12px!important}.nudge p{margin:6px 0 0;font-size:15px;line-height:1.3}.nudge b{color:var(--yellow)}.nudge .row{margin:9px 0 0;flex-wrap:nowrap}.nudge .btn{flex:1 1 0}.nudge .swap{flex-grow:1.9;background:var(--yellow);color:#17181a;box-shadow:0 4px 0 #7d6305}.ups{display:flex;align-items:center;gap:7px;min-height:36px}
 .deck-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px!important;margin-bottom:8px!important}.deck-head .h{margin:0}
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:8px!important;padding:2px 0}.strip::-webkit-scrollbar{display:none}
 .tab,.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:10px;border:2px solid rgba(236,232,220,.16);background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
@@ -362,7 +389,7 @@ class RNG { // mulberry32
 // ===== CORE: the shared data file (data/keepsies.json) and helpers that read it =====
 const DATA = {
   "word": "GUMBALL",
-  "tuning": {"ring": 150, "steps_per_second": 120, "friction": 250, "drag": 0.55, "max_speed": 820, "curve": 2.7, "curve_fade": 0.85, "kick": 0.62, "kick_fade": 0.6, "deck": 15, "old_marbles": 4, "hand": 5, "rest": 3, "rerack_at": 2, "rerack_max": 3, "max_reracks": 6, "sell_share": 0.4, "honey": 3, "bumper": 420},
+  "tuning": {"ring": 150, "steps_per_second": 120, "friction": 250, "drag": 0.55, "max_speed": 820, "curve": 2.7, "curve_fade": 0.85, "kick": 0.62, "kick_fade": 0.6, "deck": 15, "old_marbles": 4, "hand": 5, "rest": 3, "rerack_at": 3, "rerack_max": 3, "max_reracks": 3, "last_rack": 2, "think": 0.4, "lineup": 0.8, "sell_share": 0.4, "honey": 3, "bumper": 420},
   "marble_defaults": {"r": 10, "m": 1, "e": 0.92, "power": 1},
   "rarity": {
     "plain": {"name": "Plain", "color": "#c9c3b6", "price": 2, "order": 0},
@@ -389,7 +416,7 @@ const DATA = {
     {"key": "paper", "name": "Mystery bag", "price": 24, "marbles": 3, "luck": 2, "odds": {"plain": 14, "common": 42, "uncommon": 32, "rare": 11, "legendary": 1}, "desc": "Any rarity. Special finishes show up twice as often."},
     {"key": "velvet", "name": "Velvet bag", "price": 75, "marbles": 3, "luck": 4, "odds": {"uncommon": 48, "rare": 42, "legendary": 10}, "desc": "All uncommon or better. Special finishes show up four times as often."}
   ],
-  "starter": [["clearie", ""], ["clearie", "small"], ["catseye", "tiny"], ["catseye", "big"], ["swirl", "huge"], ["steelie", ""], ["splitter", ""], ["firecracker", "small"], ["comet", ""], ["bouncer", "big"], ["peewee", ""], ["aggie", ""], ["bumblebee", ""], ["oxblood", "big"], ["swirl", ""], ["clearie", "big"], ["catseye", ""], ["swirl", "small"], ["aggie", "small"], ["oxblood", ""], ["clearie", ""], ["aggie", "big"], ["catseye", "small"], ["swirl", "big"]],
+  "starter": [["clearie", ""], ["clearie", "small"], ["catseye", "tiny"], ["catseye", "big"], ["swirl", "huge"], ["steelie", ""], ["splitter", ""], ["firecracker", "small"], ["comet", ""], ["bouncer", "big"], ["peewee", ""], ["aggie", ""], ["snowball", ""], ["oxblood", "big"], ["newton", ""], ["clearie", "big"], ["catseye", ""], ["swirl", "small"], ["aggie", "small"], ["oxblood", ""], ["clearie", ""], ["aggie", "big"], ["catseye", "small"], ["swirl", "big"]],
   "style_defaults": {"marble": "mix", "margin": 1.28, "force": 0, "crowd": 0, "steal": 0.4, "safe": 0.3, "spin": 0, "flair": 0, "sure": 0.05, "whim": 0},
   "styles": {
     "rookie": {"name": "Rookie", "icon": "sprout", "plays": "Goes for the easiest shot in sight.", "marble": "any", "steal": 0, "sure": 0.6, "safe": 0},
@@ -480,15 +507,73 @@ const DATA = {
   },
   "chaos_pool": ["steelie", "peewee", "comet", "firecracker", "splitter", "bouncer", "scatter", "cherrybomb", "magnet", "ghost", "zapper", "frost", "ricochet", "seeker", "lucky", "boulder", "hydra", "blackhole", "cyclone", "prism", "boomerang", "echo", "midas", "newton", "snowball", "stinker", "gum", "timebomb", "bean", "wormhole", "shrink", "candle", "mirror", "hook", "magpie", "saturn", "meteor", "lemonade", "flypaper", "banana", "brick", "frog", "honey", "band", "popcorn", "dog", "chain", "flytrap", "whale", "sinkhole", "pinball", "zombie"],
   "crowd_shots": {"cherrybomb": "hit", "firecracker": "hit", "zapper": "hit", "prism": "hit", "bigbang": "hit", "splitter": "hit", "hydra": "hit", "scatter": "hit", "frost": "hit", "juggernaut": "hit", "boulder": "hit", "magnet": "hit", "echo": "hit", "blackhole": "stop", "cyclone": "stop", "stinker": "hit", "gum": "hit", "candle": "hit", "saturn": "hit", "disco": "hit", "timebomb": "stop", "ufo": "stop", "meteor": "land", "lemonade": "stay", "popcorn": "stay", "egg": "stay", "dog": "stay", "flytrap": "stay", "frog": "stop", "sinkhole": "stop", "sweeper": "stop", "whale": "hit", "pinball": "hit", "chain": "hit", "zombie": "hit"},
+  "tutorial": {
+    "steps": [
+      {"key": "pull",
+       "goal": "out",
+       "title": "Pull back and let go",
+       "say": "Touch anywhere, pull back and let go. The dots show where your marble will roll. Knock one out of the ring.",
+       "say_button": "Touch anywhere, pull back and let go. Then press Shoot. Knock a marble out of the ring.",
+       "good": "Out it goes! Every one you knock out lights a letter.",
+       "hand": ["catseye"],
+       "ring": [["swirl", -53.0, -108.8, "o", ""], ["clearie", -27.2, -117.9, "o", ""], ["aggie", 0.0, -121.0, "o", ""], ["catseye", 27.2, -117.9, "o", ""], ["oxblood", 53.0, -108.8, "o", ""]]},
+      {"key": "cancel",
+       "goal": "cancel",
+       "title": "Change your mind",
+       "say": "Pull back again, but don’t shoot. Slide your finger onto Cancel and let go there.",
+       "say_button": "Pull back and let go. This time, press Cancel.",
+       "good": "Cancelled. You still have your shot.",
+       "hand": ["catseye"],
+       "ring": [["swirl", -53.0, -108.8, "o", ""], ["clearie", -27.2, -117.9, "o", ""], ["aggie", 0.0, -121.0, "o", ""], ["catseye", 27.2, -117.9, "o", ""], ["oxblood", 53.0, -108.8, "o", ""]]},
+      {"key": "slide",
+       "goal": "out",
+       "title": "Shoot from anywhere",
+       "say": "Bricks block the way. Touch your marble, slide it around the ring to a clear spot and shoot from there.",
+       "good": "Nice angle!",
+       "hand": ["catseye"],
+       "ring": [["swirl", -67.7, -100.3, "o", ""], ["clearie", -35.4, -115.7, "o", ""], ["aggie", 0.0, -121.0, "o", ""], ["catseye", 35.4, -115.7, "o", ""], ["oxblood", 67.7, -100.3, "o", ""]],
+       "wall": [[-69.3, 108.8, 0.616, -0.788], [-59.5, 98.2, 0.737, -0.676], [-48.0, 89.3, 0.838, -0.546], [-35.3, 82.4, 0.916, -0.401], [-21.6, 77.7, 0.97, -0.245], [-7.3, 75.3, 0.997, -0.082], [7.3, 75.3, 0.997, 0.082], [21.6, 77.7, 0.97, 0.245], [35.3, 82.4, 0.916, 0.401], [48.0, 89.3, 0.838, 0.546], [59.5, 98.2, 0.737, 0.676], [69.3, 108.8, 0.616, 0.788]]},
+      {"key": "spin",
+       "goal": "spin",
+       "title": "Add some spin",
+       "say": "Drag the red dot to one side, watch the line bend, then shoot. While you pull back, a second finger does it too.",
+       "say_button": "Pull back and let go. Drag the red dot on the big ball to one side, watch the line bend, then press Shoot.",
+       "good": "Look at that curve!",
+       "hand": ["swirl"],
+       "ring": [["swirl", -120.9, 4.2, "o", ""], ["clearie", -113.0, -43.4, "o", ""], ["aggie", -87.0, -84.1, "o", ""], ["catseye", -47.3, -111.4, "o", ""], ["oxblood", 0.0, -121.0, "o", ""], ["bumblebee", 47.3, -111.4, "o", ""], ["clearie", 87.0, -84.1, "o", ""], ["swirl", 113.0, -43.4, "o", ""], ["aggie", 120.9, 4.2, "o", ""]]},
+      {"key": "tap",
+       "goal": "tap",
+       "title": "What does that one do?",
+       "say": "Tap one to find out. Solid blue outlines are yours, dashed red ones are theirs. Tap one of each.",
+       "good": "Now you can size up anything in the ring.",
+       "hand": [],
+       "ring": [["bouncer", -58, 34, "p", "big"], ["comet", 62, -38, "p", ""], ["boulder", 18, 44, "o", ""], ["cherrybomb", -44, -62, "o", ""], ["snowball", 6, -14, "o", "big"]]},
+      {"key": "power",
+       "goal": "power",
+       "title": "Use a power",
+       "say": "Marbles with a spark have powers. Pick the Cherry Bomb from your hand and shoot it into the crowd.",
+       "good": "Boom! Powers win matches.",
+       "hand": ["clearie", "swirl", "cherrybomb", "aggie", "catseye"],
+       "ring": [["clearie", 0, -58, "o", ""], ["swirl", -24, -72, "o", ""], ["aggie", 24, -72, "o", ""], ["catseye", 0, -84, "o", ""], ["bumblebee", -22, -98, "o", ""], ["oxblood", 22, -98, "o", ""], ["clearie", 0, -112, "o", "small"]]}
+    ],
+    "hints": {"fired": "That one went off! Pull back, slide onto Cancel, then let go.",
+              "bricks": "Bricks! Slide your marble around to the side first.",
+              "soft": "Too soft. Pull back farther for more power.",
+              "missed": "Missed. Line up the dots with a marble.",
+              "stayed": "You hit it, but it stayed in. Pull back farther.",
+              "straight": "That one rolled straight. Move the red dot first.",
+              "plain": "That was a plain one. Pick the Cherry Bomb first."},
+    "end": {"title": "You’re ready!", "say": ["You and your opponent take turns. Your points light up GUMBALL, theirs take letters back. Light all 7 to win and keep every marble you knocked out.", "Buy marbles with powers in the shop and put them in your pouch. You’ll need them."]}
+  },
   "opponents": [
-    {"name": "Timmy", "short": "Timmy", "title": "Playground rookie", "ring": 9, "reward": 6, "style": "rookie", "aim": 0.0429, "pow": 0.0858, "look": 4, "ambition": 1.3, "deck": ["clearie", "clearie", "clearie", "clearie", "catseye", "catseye", "catseye", "catseye", "swirl", "swirl", "swirl", "swirl", "aggie", "aggie", "aggie"], "finish_chance": 0, "face": {"skin": "#f2c49b", "hair": "#6b3b1f", "hat": "cap", "hatC": "#ff4f79", "mouth": "grin"}},
-    {"name": "Big Sue", "short": "Big Sue", "title": "Recess queen", "ring": 9, "reward": 8, "style": "heavy", "aim": 0.107, "pow": 0.214, "look": 2, "ambition": 1.3, "deck": ["bumblebee", "bumblebee", "bumblebee", "steelie", "steelie", "snowball", "snowball", "brick", "brick", "aggie", "aggie", "swirl", "swirl", "clearie", "clearie"], "finish_chance": 0.05, "face": {"skin": "#c98b5e", "hair": "#2a1a12", "hat": "buns", "hatC": "#2a1a12", "mouth": "smirk"}},
-    {"name": "The Twins", "short": "Twins", "plural": true, "title": "Double trouble", "ring": 9, "reward": 10, "style": "wild", "aim": 0.0692, "pow": 0.138, "look": 4, "ambition": 2, "deck": ["mirror", "mirror", "splitter", "splitter", "firecracker", "firecracker", "banana", "banana", "scatter", "catseye", "catseye", "swirl", "swirl", "clearie", "clearie"], "finish_chance": 0.08, "face": {"skin": "#f5d0b0", "hair": "#e8b23a", "hat": "twins", "hatC": "#3fa8ff", "mouth": "grin"}},
-    {"name": "Alley Cat Vic", "short": "Vic", "title": "Back-alley shark", "ring": 9, "reward": 12, "style": "keeper", "aim": 0.0424, "pow": 0.0848, "look": 5, "ambition": 1.8, "deck": ["magpie", "magpie", "copycat", "copycat", "stinker", "stinker", "cherrybomb", "flypaper", "steelie", "steelie", "comet", "peewee", "aggie", "aggie", "oxblood"], "finish_chance": 0.1, "face": {"skin": "#e0a979", "hair": "#1b1b1f", "hat": "beanie", "hatC": "#4a4f5c", "mouth": "smirk", "extra": "stubble"}},
-    {"name": "Professor Glass", "short": "Glass", "title": "Mad scientist", "ring": 9, "reward": 14, "style": "sharpshooter", "aim": 0.0201, "pow": 0.0402, "look": 6, "ambition": 2.5, "deck": ["shrink", "shrink", "newton", "newton", "zapper", "zapper", "zombie", "frost", "magnet", "prism", "clearie", "clearie", "catseye", "catseye", "swirl"], "finish_chance": 0.14, "face": {"skin": "#f0c8a8", "hair": "#eeeeee", "hat": "wild", "hatC": "#eeeeee", "mouth": "o", "extra": "goggles"}},
-    {"name": "The Hustler", "short": "Hustler", "title": "Pool hall legend", "ring": 9, "reward": 16, "style": "spin", "aim": 0.0412, "pow": 0.0824, "look": 7, "ambition": 2.5, "deck": ["wormhole", "wormhole", "pinball", "pinball", "lucky", "lucky", "boulder", "boulder", "hook", "ricochet", "gum", "steelie", "comet", "bumblebee", "aggie"], "finish_chance": 0.18, "face": {"skin": "#b9784e", "hair": "#111111", "hat": "tophat", "hatC": "#16161c", "mouth": "smirk", "extra": "mustache"}},
-    {"name": "Madame Mib", "short": "Mib", "title": "Fortune teller", "ring": 9, "reward": 18, "style": "trickster", "aim": 0.035, "pow": 0.07, "look": 10, "ambition": 2.2, "deck": ["voodoo", "egg", "blackhole", "chaos", "chaos", "flytrap", "saturn", "cyclone", "hydra", "zombie", "band", "bean", "aggie", "bumblebee", "swirl"], "finish_chance": 0.22, "face": {"skin": "#d79a6e", "hair": "#3b1238", "hat": "scarf", "hatC": "#a24dff", "mouth": "smile", "extra": "earrings"}},
-    {"name": "The Marble King", "short": "King", "title": "Ruler of the ring", "ring": 9, "reward": 25, "style": "mastermind", "aim": 0.0167, "pow": 0.0334, "look": 14, "ambition": 3, "deck": ["ufo", "sweeper", "kaleido", "juggernaut", "juggernaut", "juggernaut", "juggernaut", "whale", "sinkhole", "meteor", "boulder", "boulder", "boulder", "boulder", "steelie"], "finish_chance": 0.06, "face": {"skin": "#f1c7a0", "hair": "#8a5a2b", "hat": "crown", "hatC": "#ffcf3d", "mouth": "smirk", "extra": "beard"}}
+    {"name": "Timmy", "short": "Timmy", "title": "Playground rookie", "ring": 9, "reward": 10, "style": "rookie", "aim": 0.0395, "pow": 0.079, "look": 4, "ambition": 1.3, "deck": ["clearie", "clearie", "clearie", "catseye", "catseye", "catseye", "swirl", "swirl", "aggie", "aggie", "bouncer", "snowball", "firecracker", "lemonade", "banana"], "finish_chance": 0, "face": {"skin": "#f2c49b", "hair": "#6b3b1f", "hat": "cap", "hatC": "#ff4f79", "mouth": "grin"}},
+    {"name": "Big Sue", "short": "Big Sue", "title": "Recess queen", "ring": 9, "reward": 12, "style": "heavy", "aim": 0.089, "pow": 0.178, "look": 3, "ambition": 1.5, "deck": ["bumblebee", "bumblebee", "aggie", "aggie", "swirl", "clearie", "steelie", "steelie", "steelie", "snowball", "snowball", "brick", "brick", "boulder", "timebomb"], "finish_chance": 0.05, "face": {"skin": "#c98b5e", "hair": "#2a1a12", "hat": "buns", "hatC": "#2a1a12", "mouth": "smirk"}},
+    {"name": "The Twins", "short": "Twins", "plural": true, "title": "Double trouble", "ring": 9, "reward": 14, "style": "wild", "aim": 0.056, "pow": 0.112, "look": 5, "ambition": 2.2, "deck": ["mirror", "mirror", "splitter", "splitter", "firecracker", "firecracker", "banana", "banana", "scatter", "scatter", "candle", "catseye", "catseye", "clearie", "clearie"], "finish_chance": 0.08, "face": {"skin": "#f5d0b0", "hair": "#e8b23a", "hat": "twins", "hatC": "#3fa8ff", "mouth": "grin"}},
+    {"name": "Alley Cat Vic", "short": "Vic", "title": "Back-alley shark", "ring": 9, "reward": 16, "style": "keeper", "aim": 0.0215, "pow": 0.043, "look": 6, "ambition": 2.3, "deck": ["magpie", "magpie", "copycat", "copycat", "stinker", "stinker", "cherrybomb", "flypaper", "hook", "steelie", "steelie", "comet", "peewee", "aggie", "oxblood"], "finish_chance": 0.1, "face": {"skin": "#e0a979", "hair": "#1b1b1f", "hat": "beanie", "hatC": "#4a4f5c", "mouth": "smirk", "extra": "stubble"}},
+    {"name": "Professor Glass", "short": "Glass", "title": "Mad scientist", "ring": 9, "reward": 18, "style": "sharpshooter", "aim": 0.0185, "pow": 0.037, "look": 12, "ambition": 3.2, "deck": ["shrink", "shrink", "newton", "newton", "zapper", "zapper", "zombie", "frost", "magnet", "prism", "chain", "seeker", "clearie", "catseye", "swirl"], "finish_chance": 0.14, "face": {"skin": "#f0c8a8", "hair": "#eeeeee", "hat": "wild", "hatC": "#eeeeee", "mouth": "o", "extra": "goggles"}},
+    {"name": "The Hustler", "short": "Hustler", "title": "Pool hall legend", "ring": 9, "reward": 20, "style": "spin", "aim": 0.032, "pow": 0.064, "look": 12, "ambition": 3.2, "deck": ["wormhole", "wormhole", "pinball", "pinball", "lucky", "lucky", "boulder", "boulder", "hook", "ricochet", "gum", "steelie", "comet", "piggy", "bumblebee"], "finish_chance": 0.18, "face": {"skin": "#b9784e", "hair": "#111111", "hat": "tophat", "hatC": "#16161c", "mouth": "smirk", "extra": "mustache"}},
+    {"name": "Madame Mib", "short": "Mib", "title": "Fortune teller", "ring": 9, "reward": 24, "style": "trickster", "aim": 0.015, "pow": 0.03, "look": 14, "ambition": 3.1, "deck": ["voodoo", "egg", "blackhole", "chaos", "chaos", "flytrap", "saturn", "cyclone", "hydra", "zombie", "band", "bean", "frog", "aggie", "swirl"], "finish_chance": 0.25, "face": {"skin": "#d79a6e", "hair": "#3b1238", "hat": "scarf", "hatC": "#a24dff", "mouth": "smile", "extra": "earrings"}},
+    {"name": "The Marble King", "short": "King", "title": "Ruler of the ring", "ring": 9, "reward": 35, "style": "mastermind", "aim": 0.0115, "pow": 0.023, "look": 20, "ambition": 4, "deck": ["ufo", "sweeper", "kaleido", "juggernaut", "juggernaut", "juggernaut", "juggernaut", "whale", "sinkhole", "meteor", "boulder", "boulder", "boulder", "boulder", "steelie"], "finish_chance": 0.06, "face": {"skin": "#f1c7a0", "hair": "#8a5a2b", "hat": "crown", "hatC": "#ffcf3d", "mouth": "smirk", "extra": "beard"}}
   ]
 };
 const WORD = DATA.word, WIN_PTS = WORD.length, TUNE = DATA.tuning;
@@ -1759,12 +1844,12 @@ class Match extends Ring {
   restock() {
     const ante = this.bodies.filter((b) => b.role === 'ante' && b.alive && !b.out).length;
     let racked = null;
-    if (ante <= TUNE.rerack_at && this.reracks < TUNE.max_reracks) {
+    if (ante <= TUNE.rerack_at && !this.lastRack()) {
       const n = (s) => Math.min(TUNE.rerack_max, Math.floor((s.bag.length + s.rest.length) / 2)), mine = this.take(this.p, n(this.p)), theirs = this.take(this.o, n(this.o));
       if (mine.length + theirs.length) {
         this.rack(theirs, 'o', this.time); this.rack(mine, 'p', this.time);
         this.reracks++;
-        racked = { p: mine.length, o: theirs.length, last: this.reracks >= TUNE.max_reracks };
+        racked = { p: mine.length, o: theirs.length, last: this.lastRack() };
       }
     }
     if (!this.inRing().length) {
@@ -1773,6 +1858,7 @@ class Match extends Ring {
     }
     return racked;
   }
+  lastRack() { return this.reracks >= TUNE.max_reracks; } // both sides have put in all they may: shooters come home from now on, and points count TUNE.last_rack times
   // Out of shooters but some of yours are still in the ring: pick up the one nearest the line and shoot that
   scoop(s) {
     let best = null, bd = -1;
@@ -1837,13 +1923,13 @@ class Match extends Ring {
   tick(dt) {
     this.phaseT += dt;
     super.tick(dt);
-    if (this.phase === 'lineup' && this.phaseT > 0.95) this.flick(this.plan);
+    if (this.phase === 'lineup' && this.phaseT > TUNE.lineup) this.flick(this.plan);
   }
   // The computer looks at a few shots per frame. How many never changes which shot it picks, only how soon it is ready.
   update(dt, looks = 4) {
     if (this.phase === 'think') {
       for (let i = 0; i < looks && !this.planner.done; i++) this.planner.look();
-      if (this.planner.done && this.phaseT > 0.5) { this.plan = this.planner.result(); this.planner = null; this.setPhase('lineup'); }
+      if (this.planner.done && this.phaseT > TUNE.think) { this.plan = this.planner.result(); this.planner = null; this.setPhase('lineup'); }
     }
     super.update(dt);
   }
@@ -1872,6 +1958,7 @@ class Match extends Ring {
   bonusPoint(why) { const L = this.shot.launch; this.award(this.shot.by, 1, L.x, L.y, { why }); }
   // Your points light letters. Their points take yours back first, then start spelling it for them.
   award(by, pts, x, y, e) {
+    if (this.lastRack()) pts *= TUNE.last_rack; // the end game counts for more, so matches don't drag on
     const sh = this.shot, sign = by === 'p' ? 1 : -1, was = this.v, held = Math.max(0, -sign * was); // letters the other side holds
     this.v = was + sign * pts;
     if (by === sh.by) { sh.taken += Math.min(pts, held); sh.gained += pts; }
@@ -1885,7 +1972,7 @@ class Match extends Ring {
     for (const c of this.bodies) if (c.inside) { c.inside = 0; c.ghost = false; c.pinned = false; }
     const stays = b.alive && !b.out && hypot(b.x, b.y) < PHYS.R;
     if (sh.eaten || sh.loan) { // not ours to put away
-    } else if (stays && b.abKey !== 'boomerang' && this.reracks < TUNE.max_reracks) { // stuck in the ring: up for grabs, though some have a use for it (see trap, watch and wake in 04_abilities.js)
+    } else if (stays && b.abKey !== 'boomerang' && !this.lastRack()) { // stuck in the ring: up for grabs, though some have a use for it (see trap, watch and wake in 04_abilities.js)
       b.role = 'stranded'; b.active = false; b.ghost = false; b.pinned = false; b.spinS = 0; b.spinT = 0;
       if (!sh.wake) this.emit('stranded', { x: b.x, y: b.y, by: sh.by, type: b.abKey });
     } else { // after the last re-rack shooters always come home, so the ring runs dry
@@ -2029,7 +2116,7 @@ class Planner {
     const q = this.trial, b = q.shooter;
     for (let n = 0; n < 60 && q.shot; n++) q.tick(PHYS.STEP * 2);
     if (q.shot && q.shotT < 5) return;
-    const far = hypot(b.x, b.y), stays = b.alive && !b.out && far < PHYS.R && b.abKey !== 'boomerang' && m.reracks < TUNE.max_reracks; // left in the ring, it's up for grabs
+    const far = hypot(b.x, b.y), stays = b.alive && !b.out && far < PHYS.R && b.abKey !== 'boomerang' && !m.lastRack(); // left in the ring, it's up for grabs
     const nest = stays ? (MARBLES[b.abKey] && MARBLES[b.abKey].nest) || 0 : 0; // but some want to be there, well away from the line
     let nudge = 0, bites = 0; // moving marbles toward the line helps next time
     for (const o of q.bodies) if (o !== b && wanted(o, id)) { nudge += clamp((hypot(o.x, o.y) - o.was) / PHYS.R, -0.5, 1); if (o.bit === id) bites++; }
@@ -2048,6 +2135,66 @@ class Planner {
     const inst = this.hand[c.slot], L = PHYS.R + instR(inst) + 3;
     const [ux, uy] = rotate(c.ux, c.uy, rng.gauss() * this.skill.aim), power = clamp((c.v * (1 + rng.gauss() * this.skill.pow)) / topSpeed(inst), 0.12, 1);
     return { slot: c.slot, px: c.x / L, py: c.y / L, ux, uy, power, s: c.s, t: c.t };
+  }
+}
+
+// ===== CORE: the tutorial. A match with nobody to beat: each step sets out its own marbles and comes back until you've done what it asks. =====
+// The steps are in the data file (DATA.tutorial). Show now.title and now.say, draw it and take shots like any match, and tell it
+// about the two things that aren't shots:
+//   lesson.did('cancel')    a pull was called off
+//   lesson.did('tap', b)    a marble in the ring was tapped
+// phase: aim (your go), look (nothing to shoot, only marbles to tap), roll, good (done, the next step is coming),
+// again (not quite: `why` is a key into DATA.tutorial.hints, and the same step is coming back), over (that was the last one)
+const LESSONS = DATA.tutorial.steps;
+class Lesson extends Match {
+  constructor() {
+    super({ seed: 5, marbles: DATA.starter.slice(0, TUNE.deck).map(([type, sz]) => mkInst(type, null, sz)), opp: opponentFor(0) });
+    this.at = 0; this.last = null; this.why = ''; this.seen = null;
+    this.load();
+  }
+  get now() { return LESSONS[this.at]; }
+  load() { // sets this step out, as often as it takes
+    const S = this.now, { p, o } = this;
+    this.bodies = []; this.fields = []; this.timers = []; this.events = []; this.shot = null; this.frost = false; this.v = 0; this.seen = { p: false, o: false };
+    for (const s of [p, o]) { s.bag = []; s.rest = []; s.hand = new Array(TUNE.hand).fill(null); }
+    S.hand.forEach((type, i) => { p.hand[i] = mkInst(type); });
+    S.ring.forEach(([type, x, y, owner, sz], i) => this.add(bodyFromInst(mkInst(type, null, sz, owner), { x, y, owner, role: 'ante', born: this.time + i * 0.04 })));
+    for (const [x, y, ux, uy] of S.wall || []) this.block('brick', 'o', x, y, 8, 99, ux, uy);
+    this.turn = 'p'; this.setPhase(S.goal === 'tap' ? 'look' : 'aim');
+    this.emit('lesson', { at: this.at, why: this.why });
+  }
+  next() { // also for a Skip button
+    this.why = '';
+    if (this.at + 1 < LESSONS.length) { this.at++; this.load(); } else this.setPhase('over');
+  }
+  judge(why) { this.why = why; this.setPhase(why ? 'again' : 'good'); this.emit('judged', { good: !why, why }); }
+  did(what, b) {
+    const { goal } = this.now;
+    if (what === 'cancel' && goal === 'cancel' && this.phase === 'aim') this.judge('');
+    if (what === 'tap' && goal === 'tap' && this.phase === 'look' && b.inst) { this.seen[b.owner] = true; if (this.seen.p && this.seen.o) this.judge(''); }
+  }
+  flick(shot) {
+    const inst = this.p.hand[shot.slot];
+    if (!super.flick(shot)) return false;
+    this.last = { type: inst.type, power: shot.power, spin: Math.max(Math.abs(shot.s || 0), Math.abs(shot.t || 0)), bricks: this.blocked(shot, inst) };
+    return true;
+  }
+  blocked({ px, py, ux, uy }, inst) { // is there a brick in the way of a straight shot?
+    const r = instR(inst), d = PHYS.R + r + 3, x = px * d, y = py * d;
+    return this.bodies.some((b) => b.role === 'block' && segDist(x, y, x + ux * 2 * PHYS.R, y + uy * 2 * PHYS.R, b.x, b.y) < r + b.r);
+  }
+  settled() {
+    const sh = this.shot, { goal } = this.now, q = this.last;
+    for (const b of this.bodies) if (b === sh.body || b.role === 'clone') b.alive = false;
+    this.bodies = this.bodies.filter((b) => b.alive);
+    this.shot = null; this.frost = false;
+    this.judge(goal === 'cancel' ? 'fired' : goal === 'spin' && q.spin < 0.25 ? 'straight' : goal === 'power' && MARBLES[q.type].rarity === 'plain' ? 'plain'
+      : sh.kos ? '' : q.bricks ? 'bricks' : q.power < 0.6 ? 'soft' : sh.first ? 'stayed' : 'missed');
+  }
+  tick(dt) {
+    super.tick(dt);
+    if (this.phase === 'good' && this.phaseT > 1.7) this.next();
+    else if (this.phase === 'again' && this.phaseT > 1) this.load();
   }
 }
 
@@ -3243,6 +3390,14 @@ const SHOW = {
   // ---------- turns ----------
   stranded(e) { FX.text(e.x, e.y - 14, PARKS.includes(e.type) ? 'Parked' : 'Stranded', TINT[e.by], 9); },
   flyhome(e) { FX.text(e.x, e.y - 14, 'Comes home', TINT[e.by], 9); flyTo(e.x, e.y, e.by); },
+  lesson(e, m) { // the tutorial sets out a step. On another try your aim stays as you left it
+    if (!e.why) Aim.start(m); else { Aim.drag = null; Aim.held = null; Aim.dirty = true; }
+    Coach.t = 0; Coach.rest = e.why ? 2.6 : 0.7; Coach.paint();
+  },
+  judged(e, m) {
+    if (e.good) { Sound.turn(); FX.confetti(0, -40, 46, 210); buzz(20); } else Sound.boing(1);
+    Coach.show(null); Coach.paint();
+  },
   scoop(e) { FX.poof(e.x, e.y, SIDE_COLOR[e.by]); flyTo(e.x, e.y, e.by); FX.text(e.x, e.y - 14, 'picked back up', TINT[e.by], 9); },
   racked(e) { FX.dust(e.x, e.y, 6, 45); FX.ring(e.x, e.y, e.r, e.r + 10, e.owner === 'p' ? SIDE_COLOR.p : '#e9e4d6', 1.5, 0.4); },
   turn(e, m) {
@@ -3253,7 +3408,10 @@ const SHOW = {
     if (e.scoop) UI.banner(you ? 'Out of shooters! You picked one of yours back up out of the ring.' : m.opp.name + ' is out of shooters and picks one back up out of the ring.', e.by);
     else if (!r) UI.banner(who + (sticky || stretchy ? '.' + sticky + stretchy : ''), e.by);
     else if (!r.last) UI.banner(`Re-rack: you put in ${r.p}, ${m.opp.name} ${r.o} · ${you ? 'your shot' : who}`, 'o');
-    else UI.banner(`Last re-rack: you put in ${r.p}, ${m.opp.name} ${r.o}. From now on shooters come home, so clear the ring to finish.`, 'o');
+    else { // the end game
+      const times = TUNE.last_rack; UI.banner(`Last re-rack: you put in ${r.p}, ${m.opp.name} ${r.o}. ${times > 1 ? `Every point counts ${times === 2 ? 'double' : times + ' times'} now, and` : 'From now on'} shooters come home.`, 'o');
+      if (times > 1) UI.callout(times === 2 ? 'DOUBLE POINTS!' : `POINTS ×${times}!`, 'win');
+    }
   },
   word(e) { const c = e.by === 'p' ? 'word' : 'o'; UI.callout(e.leads ? WORD.slice(0, e.n) + '!' : e.by === 'p' ? 'TOOK IT BACK!' : 'TAKEN BACK!', c); },
   over(e, m) {
@@ -3363,6 +3521,9 @@ function present(m) { // call once per frame, after m.update()
 }
 
 // ===== WEB: aiming. Turns fingers into one shot for the core: m.flick({ slot, px, py, ux, uy, power, s, t }). =====
+// How far a finger has to travel before it does anything, in screen pixels. Less than that is a tap, so tapping a marble
+// to read about it never shoots: from an empty spot, from on top of a marble, adjusting a shot that's set, and on the shooter itself.
+const SLACK = { street: 20, marble: 34, set: 10, shooter: 14 }, WEAKEST = 0.12; // any softer and it wouldn't reach the ring
 const Aim = {
   m: null, angle: Math.PI / 2, sel: 0, drag: null, held: null, spinDrag: null, s: 0, t: 0, dirty: true, // held: with the Shoot button on, the pull that stays after you let go
   start(m) { this.m = m; this.angle = Math.PI / 2; this.sel = 0; this.drag = null; this.held = null; this.spinDrag = null; this.s = 0; this.t = 0; this.dirty = true; },
@@ -3372,38 +3533,44 @@ const Aim = {
   spot() { const i = this.inst(), d = PHYS.R + (i ? instR(i) : 10) + 3; return [Math.cos(this.angle) * d, Math.sin(this.angle) * d]; },
   select(i) { if (this.ready() && this.m.p.hand[i]) { this.sel = i; Sound.click(); this.dirty = true; } },
   // ---------- pulling back to shoot: world position to find the shooter, screen pixels for the pull ----------
-  down(wx, wy, sx, sy) {
+  down(wx, wy, sx, sy, on) { // on: there's something under the finger that could be tapped
     if (!this.ready() || !this.inst()) return;
-    const [px, py] = this.spot(), grab = Math.max(30, instR(this.inst()) + 16);
+    const [px, py] = this.spot(), mine = Math.hypot(wx - px, wy - py) < Math.max(30, instR(this.inst()) + 16);
     // Touching the shooter: pulling it away from the ring is a slingshot, sliding it along the ring moves it.
-    this.drag = { mode: Math.hypot(wx - px, wy - py) < grab ? 'pending' : 'pull', sx, sy, cx: sx, cy: sy };
+    // live: it has been far enough back to count. off: it's over the Cancel button
+    this.drag = { mode: mine ? 'pending' : 'pull', sx, sy, cx: sx, cy: sy, slack: this.held ? SLACK.set : on && !mine ? SLACK.marble : SLACK.street, live: false, off: false, side: '' };
   },
   move(wx, wy, sx, sy) {
     const d = this.drag;
     if (!d) return;
     if (d.mode === 'pending') {
       const dx = sx - d.sx, dy = sy - d.sy, len = Math.hypot(dx, dy);
-      if (len < 10) return;
+      if (len < SLACK.shooter) return;
       d.mode = (dx * Math.cos(this.angle) + dy * Math.sin(this.angle)) / len > 0.6 ? 'pull' : 'move';
     }
-    if (d.mode === 'move') this.angle = Math.atan2(wy, wx); else { d.cx = sx; d.cy = sy; }
+    if (d.mode === 'move') { this.angle = Math.atan2(wy, wx); return; }
+    d.cx = sx; d.cy = sy;
+    if (!d.live && this.pull()) { d.live = true; d.side = UI.cancelSide(d); this.dirty = true; }
+    const off = d.live && !G.button && UI.overCancel(sx, sy);
+    if (off !== d.off) { d.off = off; this.dirty = true; if (off) { Sound.click(); buzz(8); } }
   },
+  reach() { return View.pullMax - SLACK.street; }, // from where a pull starts to count to full power
   vec() { // how far back it's pulled, in screen pixels. A new drag carries on from a shot that's being held
     const d = this.drag, h = this.held;
     if (!d || d.mode !== 'pull') return h;
-    const x = (h ? h[0] : 0) + d.cx - d.sx, y = (h ? h[1] : 0) + d.cy - d.sy, far = Math.hypot(x, y) / View.pullMax;
+    const dx = d.cx - d.sx, dy = d.cy - d.sy, len = Math.hypot(dx, dy), k = len > d.slack ? 1 - d.slack / len : 0, x = (h ? h[0] : 0) + dx * k, y = (h ? h[1] : 0) + dy * k, far = Math.hypot(x, y) / this.reach();
     return far > 1 ? [x / far, y / far] : [x, y];
   },
   pull() { // the shot being lined up right now, or null
-    const v = this.vec();
+    const v = this.drag && this.drag.off ? null : this.vec();
     if (!v) return null;
-    const len = Math.hypot(v[0], v[1]), power = clamp(len / View.pullMax, 0, 1);
-    return len < 4 || power < 0.05 ? null : { ux: -v[0] / len, uy: -v[1] / len, power };
+    const len = Math.hypot(v[0], v[1]), power = clamp(len / this.reach(), 0, 1);
+    return power < WEAKEST ? null : { ux: -v[0] / len, uy: -v[1] / len, power };
   },
   up() { // letting go shoots, or with the Shoot button on, just keeps the shot
-    const a = this.pull(), v = this.vec();
+    const a = this.pull(), v = this.vec(), off = !!this.drag && this.drag.off;
     this.drag = null;
-    if (!G.button) return this.fire(a);
+    if (!G.button) return off ? this.cancel() : this.fire(a);
     const had = !!this.held; this.held = a ? v : null; this.dirty = true;
     if (a && !had) { Sound.click(); buzz(8); }
   },
@@ -3414,7 +3581,7 @@ const Aim = {
     this.s = 0; this.t = 0; this.spinDrag = null;
   },
   shoot() { this.fire(this.pull()); },
-  cancel() { this.drag = null; this.held = null; this.dirty = true; Sound.click(); },
+  cancel() { this.drag = null; this.held = null; this.dirty = true; Sound.click(); if (this.m.did) this.m.did('cancel'); }, // did: the tutorial wants to know
   // ---------- spin: second finger, the spin ball, or arrow keys ----------
   setSpin(s, t) {
     if (!this.canSpin()) return;
@@ -3819,7 +3986,7 @@ function render(m, t) {
   }
   FX.draw(x, s);
   x.restore();
-  if (m && !m.quiet && Aim.drag && Aim.drag.mode === 'pull') { // the rubber band, in screen space
+  if (m && !m.quiet && Aim.drag && Aim.drag.mode === 'pull' && Aim.pull()) { // the rubber band, in screen space
     const d = Aim.drag;
     x.strokeStyle = 'rgba(255,255,255,0.2)'; x.lineWidth = 1.5;
     x.beginPath(); x.moveTo(d.sx, d.sy); x.lineTo(d.cx, d.cy); x.stroke();
@@ -3913,18 +4080,21 @@ function dotted(x, path, s, col, w, arrow) { // a dotted line along world points
   x.restore();
 }
 function aimLabel(x, m) { // how hard the shot being lined up is, behind the shooter
-  const aim = m.phase === 'aim' && m.turn === 'p' && Aim.inst() ? Aim.pull() : null;
+  if (!Aim.ready() || !Aim.inst()) return;
+  const aim = Aim.pull(), [wx, wy] = Aim.spot(), [px, py] = worldToScreen(wx, wy), d = instR(Aim.inst()) * View.s + 16;
+  if (Aim.drag && Aim.drag.off) return words(x, 'Let go to cancel', clamp(px - Math.cos(Aim.angle) * (d + 14), 90, View.W - 90), py - Math.sin(Aim.angle) * (d + 14), 17, '#ff8d84');
   if (!aim) return;
-  const [wx, wy] = Aim.spot(), [px, py] = worldToScreen(wx, wy), d = instR(Aim.inst()) * View.s + 16;
   let lx = px - aim.ux * d, ly = py - aim.uy * d;
   if (lx < 26 || lx > View.W - 26) { lx = px; ly = py + (aim.uy > 0 ? -d : d); } // no room behind it at the sides
+  if (ly > View.H - Math.max(View.bottom, 10) - 8) { lx = px + (aim.ux > 0 ? -d - 12 : d + 12); ly = py; } // or below it
   words(x, Math.round(aim.power * 100) + '%', lx, ly, 13, powerColor(aim.power));
 }
 function drawAim(x, m, s, t) {
   if (m.phase === 'aim' && m.turn === 'p') {
     const inst = Aim.inst();
     if (!inst) return;
-    const [sx, sy] = Aim.spot(), r = instR(inst), px = sx * s, py = sy * s, rp = r * s, aim = Aim.pull();
+    const demo = Coach.fake, bend = demo && demo.s !== undefined ? demo.s : Aim.s, real = Aim.pull(), aim = real || (demo && demo.aim) || null; // demo: the tutorial's ghost hand showing how
+    const [sx, sy] = Aim.spot(), r = instR(inst), px = sx * s, py = sy * s, rp = r * s;
     if (!aim) {
       x.save(); x.setLineDash([4, 5]); x.lineDashOffset = -t * 10;
       x.strokeStyle = 'rgba(255,214,64,0.75)'; x.lineWidth = 1.8; x.beginPath(); x.arc(px, py, rp + 6 + Math.sin(t * 4) * 1.5, 0, TAU); x.stroke(); x.restore();
@@ -3937,8 +4107,8 @@ function drawAim(x, m, s, t) {
       }
     } else { // the path the shot will take, bent by its spin
       const col = powerColor(aim.power), v = aim.power * topSpeed(inst), len = 40 + 190 * aim.power;
-      const path = rollPath(sx, sy, aim.ux * v, aim.uy * v, Aim.s, len / m.grip()).filter(([a, b]) => hypot(a - sx, b - sy) > r * 1.4);
-      dotted(x, path, s, col, 3.2, true);
+      const path = rollPath(sx, sy, aim.ux * v, aim.uy * v, bend, len / m.grip()).filter(([a, b]) => hypot(a - sx, b - sy) > r * 1.4);
+      x.globalAlpha = real ? 1 : 0.6; dotted(x, path, s, col, 3.2, true); x.globalAlpha = 1;
       if (inst.type === 'meteor' && v > LANDS) { // where it will come down
         const way = rollPath(sx, sy, aim.ux * v, aim.uy * v, Aim.s, (reachOf(v) - reachOf(LANDS)) / m.grip()), [ex, ey] = way[way.length - 1], hits = hypot(ex, ey) < PHYS.R;
         x.save(); x.strokeStyle = hits ? 'rgba(255,138,61,0.95)' : 'rgba(255,90,78,0.6)'; x.lineWidth = 2; x.setLineDash([6, 5]); x.lineDashOffset = -t * 14; x.beginPath(); x.arc(ex * s, ey * s, 100 * s, 0, TAU); x.stroke();
@@ -3946,12 +4116,13 @@ function drawAim(x, m, s, t) {
       }
     }
     drawShadow(x, px, py, rp);
-    drawBody(x, linedUp(inst, Aim.s, View.dt), px, py, rp, t, 1);
-    if (Aim.s || Aim.t) spinDot(x, px, py, rp, Aim.s, Aim.t);
+    drawBody(x, linedUp(inst, bend, View.dt), px, py, rp, t, 1);
+    if (bend || Aim.t) spinDot(x, px, py, rp, bend, Aim.t);
+    if (demo && demo.angle !== undefined) { const L = (PHYS.R + r + 3) * s; drawBody(x, linedUp(inst, 0, 0), Math.cos(demo.angle) * L, Math.sin(demo.angle) * L, rp, t, 0.6); }
   } else if (m.phase === 'lineup' && m.plan) { // the computer lining up its shot
     const p = m.plan, inst = m.side(m.turn).hand[p.slot];
     if (!inst) return;
-    const r = instR(inst), L = PHYS.R + r + 3, wx = p.px * L, wy = p.py * L, v = p.power * topSpeed(inst), len = (40 + 190 * p.power) * clamp(m.phaseT / 0.75, 0.15, 1);
+    const r = instR(inst), L = PHYS.R + r + 3, wx = p.px * L, wy = p.py * L, v = p.power * topSpeed(inst), len = (40 + 190 * p.power) * clamp(m.phaseT / (TUNE.lineup * 0.8), 0.15, 1);
     dotted(x, rollPath(wx, wy, p.ux * v, p.uy * v, p.s, len).filter(([a, b]) => hypot(a - wx, b - wy) > r * 1.4), s, 'rgba(255,138,107,0.9)', 3);
     drawShadow(x, wx * s, wy * s, r * s);
     drawBody(x, linedUp(inst, p.s, View.dt), wx * s, wy * s, r * s, t, 1);
@@ -4306,6 +4477,13 @@ const UI = {
     const r = el.getBoundingClientRect(), a = $('#app').getBoundingClientRect();
     return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
   },
+  // ---- the Cancel button that pops up while you pull back ----
+  cancelSide(d) { // bottom left, unless that's where the pull is heading
+    const a = $('#app').getBoundingClientRect(), b = $('#hudBottom .inner').getBoundingClientRect(), y = b.bottom - a.top - 30, len = Math.hypot(d.cx - d.sx, d.cy - d.sy) || 1, ux = (d.cx - d.sx) / len, uy = (d.cy - d.sy) / len;
+    const miss = (x) => { const t = Math.max(0, (x - d.sx) * ux + (y - d.sy) * uy); return Math.hypot(d.sx + ux * t - x, d.sy + uy * t - y); }, left = miss(b.left - a.left + 70);
+    return left >= 95 || left >= miss(b.right - a.left - 70) ? 'left' : 'right';
+  },
+  overCancel(sx, sy) { const a = $('#app').getBoundingClientRect(), r = $('#dropBtn').getBoundingClientRect(), x = sx + a.left, y = sy + a.top; return r.width > 0 && x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 20; },
   count(el, n, label) { // marble count by a name: pops green when it grows, flashes red when it shrinks
     const was = el.dataset.n === undefined ? n : +el.dataset.n;
     if (was === n && el.dataset.n !== undefined) return;
@@ -4331,11 +4509,12 @@ const UI = {
     const slots = you.hand.map((i, n) => {
       if (!i) { const q = waiting.shift(); return q ? `<button class="slot zz" disabled aria-label="${esc(MARBLES[q.inst.type].name)}, resting for ${plural(restLeft(you, q), 'more turn')}">${mbHTML(q.inst, 36)}<em>${restLeft(you, q)}</em></button>` : '<button class="slot empty" disabled aria-label="Empty slot"></button>'; }
       const t = MARBLES[i.type], took = i.home === 'p' ? '' : '<i class="took" aria-hidden="true"></i>';
-      return `<button class="slot${n === Aim.sel ? ' sel' : ''}" data-i="${n}" aria-label="${esc(t.name)}${took ? ', taken from ' + esc(m.opp.name) : ''}" style="--c:${RARITY[t.rarity].color}">${mbHTML(i, 40)}${took}</button>`;
+      return `<button class="slot${n === Aim.sel ? ' sel' : ''}${isPlain(i) ? '' : ' fancy'}" data-i="${n}" aria-label="${esc(t.name)}${isPlain(i) ? '' : ', has a power'}${took ? ', taken from ' + esc(m.opp.name) : ''}" style="--c:${RARITY[t.rarity].color}">${mbHTML(i, 40)}${took}</button>`;
     }).join('');
     const hand = $('#hand');
     if (hand.dataset.k !== slots) { hand.innerHTML = slots; hand.dataset.k = slots; }
     $('#hudBottom').classList.toggle('waiting', !myTurn);
+    $('#twice').textContent = m.lastRack() && TUNE.last_rack > 1 ? `Points ×${TUNE.last_rack}` : '';
     const info = $('#info');
     if (inst) {
       const t = MARBLES[inst.type];
@@ -4345,8 +4524,11 @@ const UI = {
         const took = inst.home === 'p' ? '' : `<span class="tk">${inst.yours ? 'Win to get it back.' : 'Win to keep it.'}</span> `;
         info.innerHTML = `<b style="color:${RARITY[t.rarity].color}">${t.name}</b>${sizeBadge(inst)}${inst.ed ? ' ' + edBadge(inst.ed) : ''}<button class="bagct">${you.bag.length} in pouch${you.rest.length ? `, ${you.rest.length} resting` : ''}</button><span class="d">${took}${t.desc}</span>`;
       }
-    } else { info.dataset.k = ''; info.innerHTML = '<span class="d">No shooters left in your hand.</span>'; }
+    } else { info.dataset.k = ''; info.innerHTML = m.did ? '' : '<span class="d">No shooters left in your hand.</span>'; }
     $('#hudBottom').classList.toggle('held', myTurn && !!Aim.held);
+    const d = Aim.drag, pulling = myTurn && !G.button && !!d && d.live;
+    $('#hudBottom').classList.toggle('pulling', pulling); $('#hudBottom').classList.toggle('far', pulling && d.side === 'right');
+    $('#dropBtn').className = 'btn' + (pulling ? ` show ${d.side}${d.off ? ' on' : ''}` : '');
     const pad = $('#spinPad');
     pad.classList.toggle('off', !myTurn);
     for (const dot of ['#spinDot', '#bigPad i']) { $(dot).style.setProperty('--x', Aim.s.toFixed(3)); $(dot).style.setProperty('--y', Aim.t.toFixed(3)); }
@@ -4377,7 +4559,7 @@ const Tip = {
   tap(m, sx, sy, was) { // on the same thing again: just close it
     const q = this.find(m, sx, sy);
     if (!q || q === was) return;
-    this.on = q; Sound.click();
+    this.on = q; Sound.click(); if (m.did) m.did('tap', q);
     const el = $('#tip'); el.innerHTML = this.html(m, q); el.className = 'show ' + (q.owner || q.by); this.place();
   },
   hide() { if (!this.on) return false; this.on = null; $('#tip').className = ''; return true; },
@@ -4398,7 +4580,7 @@ const Tip = {
   },
   html(m, q) {
     const you = (side) => side === 'p', name = esc(m.opp.short), whose = (side) => (you(side) ? 'your' : possessive(name)), until = (o) => (o.rounds > 1 ? `It’s gone after ${o.rounds - 1 === 1 ? 'one more' : o.rounds - 1 + ' more'} of ${whose(o.owner || o.by)} turns.` : `It’s gone at the start of ${whose(o.owner || o.by)} next turn.`);
-    const go = m.phase === 'aim' ? '' : '<p class="go">Paused. Tap an empty spot to go on.</p>', own = (side, more = '') => `<p class="own ${side}"><i></i>${you(side) ? 'Yours' : `${possessive(name)}`}${more}</p>`;
+    const go = m.phase === 'aim' || m.phase === 'look' ? '' : `<p class="go">${m.did ? 'Tap anywhere to go on.' : 'Paused. Tap an empty spot to go on.'}</p>`, own = (side, more = '') => `<p class="own ${side}"><i></i>${you(side) ? 'Yours' : `${possessive(name)}`}${more}</p>`;
     const thing = (title, text, o) => `<b>${title}</b>${own(o.owner || o.by, you(o.owner || o.by) ? '. You left it there.' : '')}<p>${text} ${until(o)}</p>${go}`;
     if (q.kind) {
       const T = { brick: ['Brick wall', 'Marbles bounce off it. Explosions knock it down.'], bumper: ['Bumper', 'Kicks away whatever touches it.'], peel: ['Banana peel', 'Whatever rolls over it goes skidding off somewhere else.'], glue: ['Flypaper', `Stops ${q.n === 1 ? 'one more marble' : `the next ${q.n} marbles`} to roll over it dead.`], honey: ['Honey', 'Everything in the ring crawls.'], band: ['Rubber line', 'Nothing can roll out of the ring.'] }[q.kind];
@@ -4417,6 +4599,81 @@ const Tip = {
     if (inst.ed) notes.push(`${EDITIONS[inst.ed].desc}. Knocking it out earns 1 extra.`);
     const was = inst.yours && side === 'o' ? '. It used to be yours.' : '';
     return `<b style="color:${RARITY[t.rarity].color}">${t.name}</b> ${sizeBadge(inst)}${edBadge(inst.ed)}${own(side, was)}<p>${tell(t.desc)}</p>${notes.map((n) => `<p class="nt">${n}</p>`).join('')}${go}`;
+  },
+};
+
+// ===== WEB: the tutorial on screen. A card that says what to do, and a ghost hand that shows how. The steps and who passes are in 08_tutorial.js =====
+const ease = (v) => { const k = clamp(v, 0, 1); return k * k * (3 - 2 * k); };
+const Coach = {
+  m: null, back: 'title', t: 0, rest: 0, fake: null, // t: how far through its demonstration the hand is. rest: how long it stays away. fake: what it's pretending to do, for the aim line
+  start(m, back) {
+    this.m = m; this.back = back; this.t = 0; this.rest = 0.6; this.fake = null; this.fit();
+  },
+  fit() { // tall enough for the longest step, so the ring stays the same size throughout
+    const el = $('#coach'), at = this.m.at; el.style.minHeight = ''; let most = 0;
+    for (const S of LESSONS) for (const words of [this.say(S), ...Object.values(DATA.tutorial.hints)]) { el.innerHTML = this.html(S, at, S.title, words); most = Math.max(most, el.offsetHeight); }
+    el.style.minHeight = most + 'px'; this.paint();
+  },
+  stop() { this.m = null; this.fake = null; this.hand(null); $('#coach').innerHTML = ''; },
+  say(S) { return (G.button && S.say_button) || S.say; },
+  html(S, at, title, words, cls = '') {
+    const dots = LESSONS.map((q, i) => `<i class="${i < at ? 'done' : i === at ? 'now' : ''}"></i>`).join('');
+    return `<div class="card-in ${cls}"><div class="ch"><span class="dots" aria-label="Step ${at + 1} of ${LESSONS.length}">${dots}</span><button class="skip">Skip</button></div><b>${title}</b><p>${words}</p></div>`;
+  },
+  paint() {
+    const m = this.m, S = m.now, good = m.phase === 'good';
+    $('#coach').innerHTML = good ? this.html(S, m.at + 1, S.good, '', 'good') : m.why ? this.html(S, m.at, S.title, DATA.tutorial.hints[m.why], 'try') : this.html(S, m.at, S.title, this.say(S));
+    $('#coach .skip').onclick = () => { Sound.click(); Tip.hide(); m.next(); };
+    for (const k of ['spin', 'power', 'tap']) document.body.classList.toggle('teach-' + k, S.key === k);
+  },
+  touched() { this.t = 0; this.rest = 2.6; this.show(null); }, // you've got it from here: the hand comes back if you stop for a while
+  // ---------- the ghost hand ----------
+  hand(q) { // q: { x, y, down } in screen pixels, or null
+    const el = $('#ghost'); el.className = q ? 'show' + (q.down ? ' down' : '') : '';
+    if (q) el.style.transform = `translate(${q.x}px,${q.y}px)`;
+  },
+  show(q) {
+    const was = this.fake; this.fake = (q && q.fake) || null; this.hand(q);
+    if ((was && was.s !== undefined) || this.fake) this.dots(this.fake && this.fake.s !== undefined ? this.fake.s : Aim.s);
+    const cancel = !!(this.fake && this.fake.cancel); if (cancel || (was && was.cancel)) $('#dropBtn').className = 'btn' + (cancel ? ' show left' + (this.fake.over ? ' on' : '') : '');
+  },
+  dots(s) { $('#spinDot').style.setProperty('--x', s.toFixed(3)); },
+  tick(dt) {
+    const m = this.m; if (!m) return;
+    if (!(m.phase === 'aim' || m.phase === 'look') || Aim.drag || Aim.held || Tip.on || !$('#modal').hidden) { if (this.fake || $('#ghost').className) this.show(null); this.t = 0; return; }
+    if ((this.rest -= dt) > 0) return;
+    this.t += dt;
+    const q = this.play(m.now.key, this.t); if (!q) { this.t = 0; this.rest = 0.9; }
+    this.show(q);
+  },
+  play(key, t) { // where the hand is t seconds into the demonstration. Nothing when it's over
+    const mid = (el) => { const r = $(el).getBoundingClientRect(), a = $('#app').getBoundingClientRect(); return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top]; }, X = View.cx + 44, Y = View.cy + 6, far = Math.min(112, View.H - View.bottom - Y - 14), full = (d) => ({ ux: 0, uy: -1, power: clamp((d - SLACK.street) / Aim.reach(), 0, 1) });
+    const tapAt = ([x, y], u) => (u > 1.1 ? null : { x, y, down: u > 0.4 && u < 0.65 });
+    const pull = (u, more = {}) => { // touch, pull back, wait a moment, let go
+      if (u > 2.5) return null;
+      const d = far * ease((u - 0.45) / 0.9), aim = full(d), down = u > 0.35 && u < 2.05;
+      return { x: X, y: Y + d, down, fake: { ...more, aim: down && aim.power > WEAKEST ? aim : null } };
+    };
+    if (key === 'pull') return pull(t);
+    if (key === 'cancel') {
+      if (G.button || t < 1.7) return pull(t);
+      const u = t - 1.7, [bx, by] = mid('#dropBtn'), k = ease(u / 0.8), over = u > 0.72; if (u > 1.9) return null;
+      return { x: X + ((bx || 80) - X) * k, y: Y + far + ((by || View.H - 50) - Y - far) * k, down: u < 1.35, fake: { cancel: u < 1.35, over, aim: over ? null : full(far) } };
+    }
+    if (key === 'slide' && Math.abs(Aim.angle - Math.PI / 2) < 0.6) {
+      const a = Math.PI / 2 - 1.25 * ease((t - 0.5) / 1.3), r = PHYS.R + instR(Aim.inst()) + 3, [x, y] = worldToScreen(Math.cos(a) * r, Math.sin(a) * r);
+      return t > 2.6 ? null : { x, y, down: t > 0.35 && t < 2.1, fake: { angle: t > 0.45 && t < 2.1 ? a : undefined } };
+    }
+    if (key === 'spin' && !G.button && Math.abs(Aim.s) < 0.25) {
+      const [px, py] = mid('#spinPad'), s = 0.75 * ease((t - 0.5) / 0.8); if (t > 4.6) return null;
+      return t < 1.9 ? { x: px + s * 22, y: py, down: t > 0.35 && t < 1.7, fake: { s } } : pull(t - 1.9, { s: 0.75 });
+    }
+    if (key === 'tap') { // one of yours, then one of theirs, whichever you haven't tapped yet
+      const left = ['p', 'o'].filter((o) => !this.m.seen[o]), k = Math.floor(t / 1.1), b = left[k] && this.m.bodies.find((q) => q.owner === left[k]);
+      return b ? tapAt(worldToScreen(b.x, b.y), t - k * 1.1) : null;
+    }
+    if (key === 'power') { const i = this.m.p.hand.findIndex((q) => q && !isPlain(q)); if (i >= 0 && Aim.sel !== i) return tapAt(mid(`.slot[data-i="${i}"]`), t); }
+    return pull(t);
   },
 };
 
@@ -4451,7 +4708,7 @@ const Screens = {
     App.screen = name;
     document.body.classList.toggle('in-match', name === 'match');
     const el = $('#screen');
-    if (name === 'match') { el.hidden = true; el.innerHTML = ''; return; }
+    if (name === 'match') { el.hidden = true; el.className = 'screen'; el.innerHTML = ''; return; }
     el.hidden = false;
     el.className = 'screen s-' + name;
     el.innerHTML = this[name](data);
@@ -4471,7 +4728,7 @@ const Screens = {
       <div class="menu">
         ${has ? `<button class="btn go big" data-a="continue">Continue<small>Next up: ${esc(opp.name)} · ${G.coll.length} marbles · ${G.points} points</small></button>` : ''}
         <button class="btn ${has ? 'ghost' : 'go big'}" data-a="new">${has ? 'Start over' : 'New game'}</button>
-        <button class="btn ghost" data-a="help">How to play</button>
+        <div class="pair"><button class="btn ghost" data-a="lesson">Tutorial</button><button class="btn ghost" data-a="help">How to play</button></div>
       </div>
       <p class="cloud-note" id="cloudNote">${Cloud.state === 'checking' ? 'Checking for a saved game…' : ''}</p>
       <div class="foot"><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button></div>
@@ -4489,6 +4746,7 @@ const Screens = {
         else if (Cloud.state === 'checking') Modal.confirm('Still checking for a save', 'A saved game from another device may still load. Start a new game anyway?', 'New game', go);
         else go();
       } else if (act === 'help') showHelp();
+      else if (act === 'lesson') App.startLesson('title');
       else if (act === 'sound') { Sound.on = !Sound.on; G.sound = Sound.on; App.save(); this.refresh(); }
     };
   },
@@ -4504,6 +4762,10 @@ const Screens = {
     const play = short ? `<button class="btn go big" data-a="shop">Buy ${plural(short, 'marble')} to play<small>You need ${TUNE.deck} and you have ${G.coll.length}</small></button>`
       : gap ? `<button class="btn go big" data-a="deck">Finish your pouch<small>${TUNE.deck - gap} of ${TUNE.deck} marbles picked</small></button>`
         : `<button class="btn go big" data-a="play">Play match<small>${opp.reward} points if you win</small></button>`;
+    const up = App.upgrades(), one = up.length === 1;
+    const nudge = up.length ? `<section class="nudge"><div class="ups">${up.slice(0, 6).map((i) => mbHTML(i, 32)).join('')}${up.length > 6 ? `<b>+${up.length - 6}</b>` : ''}</div>
+        <p><b>${one ? `${esc(fullName(up[0]))} has a power` : `${up.length} marbles with powers`}</b> ${one ? 'and is' : 'are'} sitting in your spares.</p>
+        <div class="row"><button class="btn tiny" data-a="pass">Leave ${one ? 'it' : 'them'}</button><button class="btn tiny swap" data-a="swap">Put ${one ? 'it' : 'them'} in ${esc(App.deck().name)}</button></div></section>` : '';
     return `<header class="bar">
         <button class="btn tiny ghost" data-a="title" aria-label="Back to title">Menu</button>
         <span class="grow"></span>${ptsHTML(G.points)}<span class="count">${plural(G.coll.length, 'marble')}</span>
@@ -4522,9 +4784,9 @@ const Screens = {
       <ul class="their">${theirs}</ul>
       <ol class="ladder">${ladder}</ol>
       ${G.decks.length > 1 ? `<h3 class="h">Your pouch</h3>${deckTabs(false)}` : ''}
-      ${play}
+      ${nudge}${play}
       <div class="row"><button class="btn" data-a="shop">${icon('bag')}Shop</button><button class="btn" data-a="deck">${icon('pouch')}My pouches</button></div>
-      <div class="foot"><button class="btn tiny ghost" data-a="help">How to play</button><button class="btn tiny ghost" data-a="diff">Level: ${DATA.difficulty[G.diff].name}</button><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button><button class="btn tiny ghost" data-a="button">${shootLabel()}</button></div>`;
+      <div class="foot"><button class="btn tiny ghost" data-a="lesson">Tutorial</button><button class="btn tiny ghost" data-a="help">How to play</button><button class="btn tiny ghost" data-a="diff">Level: ${DATA.difficulty[G.diff].name}</button><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button><button class="btn tiny ghost" data-a="button">${shootLabel()}</button></div>`;
   },
   bind_hub(el) {
     const on = $('.tab.on', el); if (on) $('.tabs', el).scrollLeft = on.offsetLeft - 60;
@@ -4534,6 +4796,9 @@ const Screens = {
       if (tab) { if (this.useDeck(+tab.dataset.deck)) this.refresh(true); return; }
       const act = a.dataset.a;
       if (act === 'play') App.startMatch();
+      else if (act === 'lesson') App.startLesson('hub');
+      else if (act === 'swap') { const d = App.deck(), was = d.uids.slice(), up = App.upgrades(), out = App.swapIn(up); Sound.clack(0.6); App.save(); this.refresh(true); toast(up.length === 1 && out.length ? `${MARBLES[up[0].type].name} in, ${MARBLES[out[0].type].name} out` : `${plural(up.length, 'marble')} moved in`, () => { d.uids = was; App.save(); if (App.screen === 'hub') this.refresh(true); }); }
+      else if (act === 'pass') { G.passed = G.passed.concat(App.upgrades().map((i) => i.uid)); App.save(); this.refresh(true); toast('You can swap them in My pouches any time'); }
       else if (act === 'diff') { const d = Object.keys(DATA.difficulty); G.diff = d[(d.indexOf(G.diff) + 1) % d.length]; App.save(); this.refresh(true); }
       else if (act === 'deck') this.show('deck', { back: 'hub' });
       else if (act === 'button') { G.button = !G.button; App.save(); this.refresh(true); toast(G.button ? 'Letting go only sets your aim. Then press Shoot.' : 'Let go to shoot.'); }
@@ -4585,7 +4850,9 @@ const Screens = {
         G.points -= price; const mine = App.addMarble(inst); App.fillDeck();
         S.marbles[i] = { inst: shopMarble(new RNG(newSeed()), G.tier) }; App.fresh = i;
         Sound.buy(); App.save(); this.refresh(true);
-        toast(`${MARBLES[inst.type].name} added to ${where(mine)}`);
+        const name = MARBLES[inst.type].name, swap = !App.inDeck(mine) && App.upgrades().includes(mine);
+        if (swap) toast(`${name} went to your spares`, () => { const [o] = App.swapIn([mine]); Sound.clack(0.6); App.save(); toast(`${name} in, ${MARBLES[o.type].name} out`); }, 'Put it in');
+        else toast(`${name} added to ${where(mine)}`);
       } else if (b.dataset.hold !== undefined) { // one at a time
         const o = S.marbles[+b.dataset.hold], on = !o.held; for (const q of S.marbles) delete q.held;
         if (on) o.held = true;
@@ -4666,10 +4933,11 @@ const Screens = {
 
 function showHelp() {
   const mark = (side) => `<span class="own ${side}"><i></i></span>`;
-  Modal.open(`<h3>How to play</h3>
+  Modal.open(`<h3>How to play</h3>${App.match ? '' : '<button class="btn try" id="mTry">Show me: play the tutorial</button>'}
     <ol class="how">
       <li><b>Pick a shooter</b> from your hand at the bottom. Slide it along the painted ring to choose where you shoot from.</li>
       <li><b>Pull back</b> (grab the shooter and pull it away from the ring, or pull from anywhere on the street) and let go to flick it. Pull farther for more power.</li>
+      <li><b>Changed your mind?</b> Slide your finger onto the Cancel button that pops up and let go there, or tap it with another finger. Going back to where you started works too.</li>
       <li><b>Want to check your aim first?</b> Turn on the Shoot button, on the main screen or in the pause menu. Then letting go only sets the shot: drag again to adjust it, move the red dot on the big ball for spin, and press Shoot or Cancel.</li>
       <li><b>Turns switch after every shot.</b> Each marble you knock out is worth a point, more with Foil, Holographic or Polychrome shooters. It joins your pouch for the rest of the match, whoever it belonged to.</li>
       <li><b>There’s one ${WORD} and you’re fighting over it.</b> Every point you score lights a letter. Your opponent’s points take your letters back first, then start spelling it for them. Whoever lights all 7 letters wins.</li>
@@ -4681,17 +4949,20 @@ function showHelp() {
       <li><b>Down to fewer than ${TUNE.deck} marbles?</b> Buy more. If you can’t afford enough, you start over.</li>
       <li><b>Size matters.</b> Huge marbles hit like trucks but flick slower; tiny ones zip but bounce off.</li>
       <li><b>Add spin</b> with a second finger while you aim, or on the white ball next to your hand. Right or left bends the shot that way. Top spin follows through after the first hit; back spin draws back. Double-tap the ball to clear it.</li>
-      <li><b>When the ring runs low</b>, you both put marbles from your pouches back in, up to ${TUNE.max_reracks} times a match. After the last re-rack, shooters always fly home: clear the ring and whoever’s ahead on ${WORD} wins. Knock out one of your own and it comes back to you.</li>
+      <li><b>When the ring runs low</b>, you both put marbles from your pouches back in, up to ${TUNE.max_reracks} times a match. After the last re-rack ${TUNE.last_rack > 1 ? `every point counts ${TUNE.last_rack === 2 ? 'double' : TUNE.last_rack + ' times'} and ` : ''}shooters always come home. Clear the ring and whoever’s ahead on ${WORD} wins. Knock out one of your own and it comes back to you.</li>
       <li><b>Opponents follow the same rules as you.</b> Each has their own way of playing, shown on the main screen.</li>
     </ol>
-    <button class="btn go" id="mOk">Got it</button>`, (m) => { $('#mOk', m).onclick = () => Modal.close(); });
+    <button class="btn go" id="mOk">Got it</button>`, (m) => {
+    $('#mOk', m).onclick = () => Modal.close();
+    if ($('#mTry', m)) $('#mTry', m).onclick = () => { const from = App.screen === 'hub' ? 'hub' : 'title'; Modal.close(); Sound.click(); App.startLesson(from); };
+  });
 }
 
 let toastT = 0;
 function hideToast() { clearTimeout(toastT); $('#toast').className = ''; }
-function toast(msg, undo) { // undo: adds a button that takes it back
+function toast(msg, undo, label = 'Undo') { // undo: adds a button that takes it back, or does whatever the label says
   const el = $('#toast'), pick = $('#pick');
-  el.style.bottom = pick ? pick.offsetHeight + 12 + 'px' : ''; el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Undo</button>' : ''}`; el.className = 'show' + (undo ? ' can' : '');
+  el.style.bottom = pick ? pick.offsetHeight + 12 + 'px' : ''; el.innerHTML = `<span>${esc(msg)}</span>${undo ? `<button>${label}</button>` : ''}`; el.className = 'show' + (undo ? ' can' : '');
   clearTimeout(toastT); toastT = setTimeout(() => (el.className = ''), undo ? 5000 : 1900);
   if (undo) $('button', el).onclick = () => { el.className = ''; Sound.click(); undo(); };
 }
@@ -4837,9 +5108,9 @@ let G = null;
 const OLD_CHARM_PRICES = { laser: 6, rabbit: 8, pouch: 10, thumb: 6, chain: 12, headstart: 9, chalk: 9, padlock: 9, pickpocket: 10, dice: 8, coupon: 8, pawn: 6, second: 9, hothand: 9 }; // charms were removed; old saves get these back
 const OLD_STARTERS = 10; // games used to start with only the first ten; old saves get the others when they load
 function freshState() {
-  const s = { v: 5, points: 5, coll: [], decks: [], at: 0, rivals: {}, tier: 0, diff: 'normal', best: 0, wins: 0, losses: 0, uid: 1, shop: null, sound: true, button: false, champion: false, savedAt: 0, started: false };
+  const s = { v: 6, points: 5, coll: [], decks: [], at: 0, rivals: {}, tier: 0, diff: 'normal', best: 0, wins: 0, losses: 0, uid: 1, shop: null, sound: true, button: false, champion: false, passed: [], savedAt: 0, started: false };
   for (const [t, sz] of DATA.starter) s.coll.push({ ...mkInst(t, null, sz), uid: s.uid++ });
-  // coll = everything you own, decks = your saved decks (the uids of up to 15 marbles each), at = the one you play with, rivals = what each opponent owns, button = shoot with a button instead of by letting go
+  // coll = everything you own, decks = your saved decks (the uids of up to 15 marbles each), at = the one you play with, rivals = what each opponent owns, button = shoot with a button instead of by letting go, passed = spares you chose to leave out when the main screen offered to put them in
   s.decks = [{ name: 'Pouch 1', uids: s.coll.slice(0, TUNE.deck).map((i) => i.uid) }];
   return s;
 }
@@ -4860,12 +5131,13 @@ function migrate(s) {
   if (Array.isArray(s.decks) && s.decks.length) out.decks = s.decks.slice(0, MOST_DECKS).map((d, i) => ({ name: deckName(d && d.name) || `Pouch ${i + 1}`, uids: uids(d && d.uids) })); // these may name marbles you've lost: win one back and it returns to its decks
   else out.decks = [{ name: 'Pouch 1', uids: Array.isArray(s.deck) ? uids(s.deck).filter((u) => own.has(u)) : out.coll.slice(0, TUNE.deck).map((i) => i.uid) }]; // from before you could save several
   out.at = clamp(out.at | 0, 0, out.decks.length - 1); out.button = !!s.button;
+  out.passed = Array.isArray(s.passed) ? s.passed.filter((u) => own.has(u)) : [];
   delete out.deck;
   out.rivals = {};
   for (const k of Object.keys(s.rivals || {})) if (OPPONENTS[k]) out.rivals[k] = cleanMarbles(s.rivals[k]);
   if (out.shop && !(Array.isArray(out.shop.marbles) && out.shop.marbles.length === 6 && !out.shop.marbles.some((o) => o.sold || !o.inst || !MARBLES[o.inst.type]))) out.shop = null; // sold-out stock from before the shop restocked
-  if (!(s.v >= 5)) for (const k of Object.keys(out.rivals)) if (+k >= out.tier % OPPONENTS.length && out.rivals[k].length <= TUNE.deck && !out.rivals[k].some((i) => i.yours)) delete out.rivals[k]; // from before the newest marbles: anyone you haven't faced yet gets dealt some
-  out.v = 5;
+  if (!(s.v >= 6)) for (const k of Object.keys(out.rivals)) if (+k >= out.tier % OPPONENTS.length && out.rivals[k].length <= TUNE.deck && !out.rivals[k].some((i) => i.yours)) delete out.rivals[k]; // from before their newest pouches: anyone you haven't faced yet gets dealt one
+  out.v = 6;
   return out;
 }
 
@@ -4939,6 +5211,19 @@ const App = {
     this.putIn(...up);
     return up;
   },
+  upgrades() { // spares with powers that could take the places of plain marbles in the pouch you're using
+    const room = this.gaps() + this.deckMarbles().filter(isPlain).length;
+    return this.spares().filter((i) => !isPlain(i) && !G.passed.includes(i.uid)).sort(byWorthThenName).slice(0, room);
+  },
+  swapIn(list) { // into any gaps, then for your weakest plain ones. Gives back what came out
+    const d = this.deck(), plain = this.deckMarbles().filter(isPlain).sort(byWorthThenName), out = [];
+    for (const i of list) {
+      if (this.gaps() > 0) { this.putIn(i); continue; }
+      const o = plain.pop(); if (!o) break;
+      d.uids[d.uids.indexOf(o.uid)] = i.uid; out.push(o);
+    }
+    return out;
+  },
   sell(inst, quiet) {
     const i = G.coll.indexOf(inst); if (i < 0) return;
     G.points += sellValue(inst); G.coll.splice(i, 1);
@@ -4957,12 +5242,15 @@ const App = {
     return opp;
   },
 
-  startMatch() {
-    const opp = this.nextOpp();
-    this.lastOpp = opp; this.demo = null;
+  clearStage(opp) {
+    this.demo = null;
     FX.parts.length = 0; FX.cinematic = true; FX.calm(); View.frost = 0; Stage.ufo = null; Stage.disco = Stage.whirl = 0; Street.reset(); Tip.hide();
     Screens.show('match');
     $('#oppFace').innerHTML = portraitSVG(opp.face);
+  },
+  startMatch() {
+    const opp = this.lastOpp = this.nextOpp();
+    this.clearStage(opp);
     requestAnimationFrame(() => { // the bars have their size now, so the ring can be fitted between them
       fitInsets();
       const m = this.match = new Match({ seed: newSeed(), marbles: this.deckMarbles(), opp });
@@ -5003,13 +5291,37 @@ const App = {
     } else { rollShop(); this.save(); }
     this.home();
   },
+  // ---------- the tutorial: a match against nobody. It never touches your save ----------
+  startLesson(back) { // back: the screen it was opened from
+    const m = new Lesson();
+    this.clearStage(m.opp); document.body.classList.add('lesson');
+    requestAnimationFrame(() => { Aim.start(m); UI.resetWords(m); Coach.start(m, back); fitInsets(); this.match = m; UI.hud(m); });
+  },
+  leaveLesson(to) {
+    Coach.stop(); Tip.hide(); UI.hideBanner(); FX.cinematic = false; FX.calm(); Street.reset(); Aim.drag = Aim.held = null;
+    this.match = null; document.body.classList.remove('lesson', 'teach-spin', 'teach-power', 'teach-tap');
+    this.startDemo(); Screens.show(to);
+  },
+  lessonOver() {
+    const { title, say } = DATA.tutorial.end, back = Coach.back;
+    Modal.open(`<h3>${title}</h3>${say.map((s) => `<p>${s}</p>`).join('')}<div class="row"><button class="btn ghost" id="mAgain">Do it again</button><button class="btn go" id="mPlay">${this.hasSave() ? 'Done' : 'Start a new game'}</button></div>`, (el) => {
+      el.onclick = null; // only the buttons close this one
+      $('#mAgain', el).onclick = () => { Modal.close(); Sound.click(); this.leaveLesson(back); this.startLesson(back); };
+      $('#mPlay', el).onclick = () => {
+        Modal.close(); Sound.click();
+        if (!this.hasSave() && Cloud.state === 'checking') return this.leaveLesson('title'); // a saved game may still be on its way
+        if (!this.hasSave()) this.newGame();
+        this.leaveLesson(this.broke() ? 'gameover' : 'hub');
+      };
+    });
+  },
   startDemo() {
     this.demo = new Attract(newSeed());
   },
 };
 
 function fitInsets() {
-  if (App.screen === 'match') return setInsets($('#hudTop').offsetHeight, $('#hudBottom').offsetHeight);
+  if (App.screen === 'match') return setInsets($('#hudTop').offsetHeight, matchMedia('(max-height:480px) and (min-width:600px)').matches ? 10 : $('#hudBottom').offsetHeight); // on its side, the bottom bar sits left and right of the ring
   const sub = $('.s-title .sub'), btn = $('.s-title .menu .btn');
   if (App.screen === 'title' && sub && btn) {
     const r = $('#app').getBoundingClientRect();
@@ -5036,7 +5348,8 @@ function frame(now) {
     if (View.frost > 0 && !m.frost) View.frost = Math.max(0, View.frost - dt * 0.7);
     if (App.match) {
       if (news || Aim.dirty || was !== m.phase) { Aim.dirty = false; UI.hud(m); }
-      if (m.phase === 'over' && m.phaseT > 2.2) App.endMatch(m.result);
+      Coach.tick(dt);
+      if (m.phase === 'over' && Coach.m) { if ($('#modal').hidden) App.lessonOver(); } else if (m.phase === 'over' && m.phaseT > 2.2) App.endMatch(m.result);
     }
   }
   Tip.tick(App.match);
@@ -5047,37 +5360,39 @@ function bindInput() {
   const cv = $('#cv');
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   // First finger aims (pull back to shoot). A second finger while aiming sets spin by dragging.
-  // A quick touch that doesn't move asks what's under it.
+  // A touch that never goes far enough to be a pull asks what's under it.
   const roles = new Map();
   let tap = null;
   cv.addEventListener('pointerdown', (e) => {
     Sound.init(); Sound.resume();
     const m = App.match; if (!m) return;
     const [sx, sy] = pos(e), [wx, wy] = toWorld(sx, sy);
-    const was = Tip.on, covered = was && Tip.covers(sx, sy); Tip.hide(); tap = roles.size || covered ? null : { // a tap on the card itself only closes it
-      id: e.pointerId, sx, sy, was, t: performance.now() };
+    const was = Tip.on, covered = was && Tip.covers(sx, sy), on = !covered && !!Tip.find(m, sx, sy), first = !roles.size; Tip.hide();
     if (Aim.drag && !roles.has(e.pointerId)) { if (Aim.spinStart(sx, sy)) roles.set(e.pointerId, 'spin'); }
-    else { Aim.down(wx, wy, sx, sy); if (Aim.drag) roles.set(e.pointerId, 'aim'); }
+    else { Aim.down(wx, wy, sx, sy, on); if (Aim.drag) roles.set(e.pointerId, 'aim'); }
+    const d = Aim.drag; tap = first && !covered ? { id: e.pointerId, sx, sy, was, slack: d ? (d.mode === 'pending' ? SLACK.shooter : d.slack) : on ? SLACK.marble : SLACK.street } : null; // a tap on the card itself only closes it
     if (roles.has(e.pointerId)) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
     e.preventDefault();
   });
   cv.addEventListener('pointermove', (e) => {
     const m = App.match, role = roles.get(e.pointerId), [sx, sy] = pos(e);
-    if (tap && tap.id === e.pointerId && Math.hypot(sx - tap.sx, sy - tap.sy) > 9) tap = null;
+    if (tap && tap.id === e.pointerId && Math.hypot(sx - tap.sx, sy - tap.sy) > tap.slack) tap = null;
     if (!m || !role) return;
     if (role === 'spin') Aim.spinMove(sx, sy);
+    else if (Aim.drag && Aim.drag.live && e.buttons & 2) Aim.cancel(); // the other mouse button
     else if (Aim.drag) { const [wx, wy] = toWorld(sx, sy); Aim.move(wx, wy, sx, sy); }
     e.preventDefault();
   });
   const end = (e, cancel) => {
     const m = App.match, role = roles.get(e.pointerId);
     roles.delete(e.pointerId);
-    if (m && !cancel && tap && tap.id === e.pointerId && performance.now() - tap.t < 450) { if (role === 'aim') { Aim.drag = null; Aim.dirty = true; } Tip.tap(m, tap.sx, tap.sy, tap.was); tap = null; return; }
+    if (m && !cancel && tap && tap.id === e.pointerId) { if (role === 'aim') { Aim.drag = null; Aim.dirty = true; } Tip.tap(m, tap.sx, tap.sy, tap.was); tap = null; return; }
     if (!m || !role) return;
     if (role === 'spin') Aim.spinEnd(); else if (cancel) { Aim.drag = null; Aim.dirty = true; } else Aim.up();
   };
   cv.addEventListener('pointerup', (e) => end(e, false));
   cv.addEventListener('pointercancel', (e) => end(e, true));
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
   // the spin balls, a small one by your hand and a big one while a shot is set: drag to choose where you strike the shooter, double-tap to clear
   for (const pad of [$('#spinPad'), $('#bigPad')]) {
     let down = false, last = 0, x0 = 0, y0 = 0;
@@ -5100,6 +5415,7 @@ function bindInput() {
   });
   $('#shootBtn').addEventListener('click', () => { if (App.match) Aim.shoot(); });
   $('#cancelBtn').addEventListener('click', () => { if (App.match) Aim.cancel(); });
+  $('#dropBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); if (App.match) Aim.cancel(); }); // another finger can press it too: that sends no click
   $('#info').addEventListener('click', (e) => {
     const inst = App.match && Aim.inst(), shut = (el) => { $('#mOk', el).onclick = () => Modal.close(); };
     if (App.match && e.target.closest('.bagct')) { Sound.click(); Modal.open(pouchHTML(App.match), shut); return; }
@@ -5108,6 +5424,12 @@ function bindInput() {
   $('#menuBtn').addEventListener('click', () => {
     const m = App.match; if (!m || m.phase === 'over') return;
     Sound.click();
+    if (Coach.m) {
+      return Modal.open('<h3>Leave the tutorial?</h3><p>You can start it again from the title screen or the main screen.</p><div class="row"><button class="btn ghost" id="mQuit">Leave</button><button class="btn go" id="mBack">Keep going</button></div>', (el) => {
+        $('#mBack', el).onclick = () => Modal.close();
+        $('#mQuit', el).onclick = () => { Modal.close(); App.leaveLesson(Coach.back); };
+      });
+    }
     Modal.open(`<h3>Paused</h3><p>Forfeiting counts as a loss: ${esc(m.opp.name)} keeps any marbles of yours they captured. You keep your ${plural(Math.max(0, m.v), 'point')}.</p>
       <div class="vs o">${styleRow(m.opp.style)}</div>
       <div class="row three"><button class="btn" id="mHelp">How to play</button><button class="btn" id="mSnd">${Sound.on ? 'Turn sound off' : 'Turn sound on'}</button><button class="btn" id="mBtn">${G.button ? 'Let go to shoot' : 'Use a Shoot button'}</button></div>
@@ -5119,10 +5441,12 @@ function bindInput() {
       $('#mQuit', el).onclick = () => { Modal.close(); App.match && App.match.forfeit(); };
     });
   });
-  document.addEventListener('pointerdown', () => { Sound.init(); Sound.resume(); }, { capture: true });
+  document.addEventListener('pointerdown', () => { Sound.init(); Sound.resume(); if (Coach.m) Coach.touched(); }, { capture: true });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#modal').hidden) return Modal.close();
-    if (App.match && Aim.held && $('#modal').hidden) { if (e.key === 'Escape') return Aim.cancel(); if (e.key === 'Enter') { e.preventDefault(); return Aim.shoot(); } }
+    const free = App.match && $('#modal').hidden;
+    if (free && e.key === 'Escape' && (Aim.held || (Aim.drag && Aim.drag.live))) return Aim.cancel();
+    if (free && e.key === 'Enter' && Aim.held) { e.preventDefault(); return Aim.shoot(); }
     const k = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, 0.25], ArrowDown: [0, -0.25] }[e.key];
     if (App.match && k && Aim.canSpin()) { Aim.setSpin(Aim.s + k[0], Aim.t + k[1]); e.preventDefault(); }
   });
@@ -5134,14 +5458,14 @@ function start(data) {
   Sound.on = G.sound !== false;
   viewInit($('#cv'));
   bindInput();
-  const ro = new ResizeObserver(() => { viewResize(); fitInsets(); });
+  const ro = new ResizeObserver(() => { viewResize(); if (Coach.m) Coach.fit(); fitInsets(); });
   ro.observe($('#app'));
   App.startDemo();
   Screens.show('title');
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save: G }));
   requestAnimationFrame((t) => { App.last = t; frame(t); });
   Cloud.init();
-  if (location.hash === '#test') window.__k = { SHOW, App, Aim, View, Stage, Street, Tip, FX, UI, PHYS, Sound, Sprites, Ball, pictureOf: marblePicture, DATA, MARBLES, OPPONENTS, toWorld, worldToScreen, mkInst, bodyFromInst, instR, stockUp, bestDeck, settleUp, migrate, Screens, portraitSVG, buildBackground, get G() { return G; } };
+  if (location.hash === '#test') window.__k = { SHOW, App, Aim, View, Stage, Street, Tip, Coach, Lesson, FX, UI, PHYS, Sound, Sprites, Ball, pictureOf: marblePicture, DATA, MARBLES, OPPONENTS, toWorld, worldToScreen, mkInst, bodyFromInst, instR, stockUp, bestDeck, settleUp, migrate, Screens, portraitSVG, buildBackground, get G() { return G; } };
 }
 
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
