@@ -40,6 +40,7 @@ button{font:inherit;color:inherit}
 .muted{color:var(--dim)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .row>.btn{flex:1 1 140px}
+.row.trio{gap:8px;margin-bottom:0}.row.trio>.btn{flex:1 1 auto;padding-left:10px;padding-right:10px;font-size:15px}.btn.sub{margin-top:14px}
 .mb{position:relative;display:inline-block;width:var(--s);height:var(--s);border-radius:50%;clip-path:circle(50%);flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .mb img{width:100%;height:100%;display:block}
 .mb::after{content:'';position:absolute;inset:0 -100%;pointer-events:none;opacity:0}
@@ -75,16 +76,18 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 .who.p{color:var(--blue)}.who.o{color:var(--red);align-items:flex-end;text-align:right}
 .who .nm{white-space:nowrap}
 #hudTop[data-turn=p] .who.p .nm::after,#hudTop[data-turn=o] .who.o .nm::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;margin:0 4px 1px;vertical-align:middle}
-.word{display:flex;gap:2px;font:400 clamp(19px,5.9vw,30px)/1 'Bungee','Barlow',sans-serif;flex:none}
-.word i{font-style:normal;color:rgba(236,232,220,.16);display:inline-block;transition:color .2s}
-.word i{position:relative}.word i::after{content:'';position:absolute;left:1px;right:1px;bottom:-6px;height:3px;border-radius:2px}
-.word i.on.p::after{background:var(--blue)}.word i.on.o::after{background:repeating-linear-gradient(90deg,var(--red) 0 4px,transparent 4px 7px)}
-.word i.on.p{color:var(--blue);text-shadow:0 0 12px rgba(92,200,255,.75)}
-.word i.on.o{color:var(--red);text-shadow:0 0 12px rgba(255,90,78,.75)}
-.word i.pop{animation:lpop .45s ease-out}
-.word i.drop{animation:ldrop .45s ease-out}
+.board{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding-bottom:5px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;font:400 clamp(25px,7.6vw,36px)/.92 'Bungee','Barlow',sans-serif}
+.score b{font-weight:400;min-width:1.3em}.score .p{color:var(--blue);text-align:right}.score .o{color:var(--red);text-align:left}.score i{width:9px;height:3px;border-radius:2px;background:var(--dim)}
+.score .pop{animation:spop .32s ease-out}@keyframes spop{35%{transform:scale(1.32)}}
+.word{display:flex;gap:3px;font:400 clamp(14px,4.7vw,21px)/1 'Bungee','Barlow',sans-serif}
+.word i{font-style:normal;color:rgba(236,232,220,.22);display:inline-block;transition:color .2s;position:relative}.word i::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:3px;border-radius:2px}
+.word .now{color:var(--paint)}.word .now::after{background:var(--yellow);animation:blink 1.1s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
+.word .on.e{color:#cfcabd}.word .on.e::after{background:rgba(236,232,220,.35)}
+.word .on.p{color:var(--blue);text-shadow:0 0 10px rgba(92,200,255,.6)}.word .on.p::after{background:var(--blue)}
+.word .on.o{color:var(--red);text-shadow:0 0 10px rgba(255,90,78,.6)}.word .on.o::after{background:repeating-linear-gradient(90deg,var(--red) 0 4px,transparent 4px 7px)}
+.word .pop{animation:lpop .45s ease-out}
 @keyframes lpop{0%{transform:scale(2.1) rotate(-12deg)}60%{transform:scale(.9)}100%{transform:none}}
-@keyframes ldrop{0%{transform:none}30%{transform:translate(-3px,5px) rotate(-16deg)}60%{transform:translate(3px,7px) rotate(10deg)}100%{transform:none}}
 .cnt{font-style:normal;font-size:13px;font-weight:800;color:var(--paint);background:rgba(236,232,220,.12);border-radius:99px;padding:2px 8px 2px 5px;display:inline-flex;align-items:center;gap:4px;flex:none;font-variant-numeric:tabular-nums}
 .cnt::before{content:'';width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fff 0 16%,currentColor 42%,rgba(0,0,0,.35) 100%)}
 .cr{display:flex;align-items:center;gap:5px}
@@ -108,13 +111,13 @@ body.in-match #hudTop,body.in-match #hudBottom{display:block}
 #menuBtn{width:44px;height:44px;border-radius:10px;border:2px solid rgba(236,232,220,.2);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
 #menuBtn span,#menuBtn span::before,#menuBtn span::after{display:block;width:18px;height:2.5px;background:var(--paint);border-radius:2px;position:relative;content:''}
 #menuBtn span::before{position:absolute;top:-6px}#menuBtn span::after{position:absolute;top:6px}
-.wordbox{position:relative;flex:none}#twice{position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);font-weight:800;font-size:12px;line-height:1;color:#17181a;background:var(--yellow);border-radius:99px;padding:3px 8px;white-space:nowrap}#twice:empty{display:none}
+#extra{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font-weight:800;font-size:12px;line-height:1;color:#17181a;background:var(--yellow);border-radius:99px;padding:3px 8px;white-space:nowrap}#extra:empty{display:none}
 #coach{display:grid;max-width:560px;margin:9px auto 0}#coach:empty{display:none}
 .card-in{background:#26282b;border:2px solid rgba(245,197,24,.55);border-radius:12px;padding:7px 12px 9px;font-size:15px;line-height:1.3}.card-in b{font-size:18px;line-height:1.2}.card-in p{margin:2px 0 0;color:#dcd8cd}
 .card-in.try p{color:#ffe28a}.card-in.good{border-color:#7ee08a}.card-in.good b{color:#a5f0ae}.card-in.good .skip{visibility:hidden}
 .ch{display:flex;align-items:center;justify-content:space-between}.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:5px;background:rgba(236,232,220,.22)}.dots .done{background:#7ee08a}.dots .now{background:var(--yellow);width:24px}
 .skip{border:0;background:none;color:#b9bbbe;font-weight:800;font-size:14px;line-height:1;padding:9px 0 9px 24px;margin:-5px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.skip:focus-visible{outline:3px solid var(--blue);border-radius:6px}
-body.lesson .cnt,body.lesson #oppSty,body.lesson .bagct,body.lesson:not(.teach-power) #hand,body.lesson:not(.teach-power):not(.teach-spin) .spinpad,body.lesson.teach-tap #info{visibility:hidden}
+body.lesson .cnt,body.lesson #oppSty,body.lesson .bagct,body.lesson:not(.teach-power):not(.teach-round) #hand,body.lesson:not(.teach-power):not(.teach-spin):not(.teach-round) .spinpad,body.lesson.teach-tap #info{visibility:hidden}
 body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{min-height:54px}
 @media (max-height:480px) and (min-width:600px){#coach{position:absolute;left:max(10px,var(--sal));top:calc(var(--sat) + 60px);width:min(260px,28vw);margin:0;font-size:14px}.card-in{font-size:14px;line-height:1.25}
 #hudBottom#hudBottom{background:none;padding-top:0;padding-bottom:calc(var(--sab) + 12px)}#hudBottom .inner.inner{max-width:none;display:flex;align-items:flex-end;justify-content:space-between}
@@ -126,7 +129,7 @@ body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{m
   <div class="hud-row">
     <button id="menuBtn" aria-label="Pause menu"><span></span></button>
     <span class="who p" id="youLbl"><span class="nm">You</span><span class="cr"><em class="cnt" id="youCnt"></em></span></span>
-    <div class="wordbox"><div class="word" id="word" aria-label="GUMBALL score"></div><span id="twice"></span></div>
+    <div class="board"><div class="score" id="score"><b class="p" id="ptsP">0</b><i></i><b class="o" id="ptsO">0</b></div><div class="word" id="word"></div><span id="extra"></span></div>
     <span class="who o"><span class="nm" id="oppName">Opponent</span><span class="cr"><em class="cnt" id="oppCnt"></em></span></span>
     <div id="oppFace"></div>
     <span class="sty" id="oppSty"></span>
@@ -176,12 +179,12 @@ body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{m
 </div>
 
 <style>
-#banner{position:absolute;left:50%;top:calc(var(--sat) + 74px);transform:translate(-50%,-12px);opacity:0;z-index:3;padding:6px 14px;border-radius:6px;background:rgba(18,19,20,.9);border:2px solid var(--paint);font-weight:800;font-size:15px;line-height:1.25;text-align:center;width:max-content;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,370px)}
+#banner{position:absolute;left:50%;top:calc(var(--sat) + 92px);transform:translate(-50%,-12px);opacity:0;z-index:3;padding:6px 14px;border-radius:6px;background:rgba(18,19,20,.9);border:2px solid var(--paint);font-weight:800;font-size:15px;line-height:1.25;text-align:center;width:max-content;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,370px)}
 #banner.show{opacity:1;transform:translate(-50%,0)}
 #banner.p{border-color:var(--blue);color:var(--blue)}#banner.o{border-color:var(--red);color:var(--red)}
 #callout{position:absolute;left:50%;top:40%;z-index:3;transform:translate(-50%,-50%);font:400 clamp(34px,10.5vw,56px)/1 'Permanent Marker','Barlow',sans-serif;color:var(--yellow);text-shadow:0 3px 0 rgba(0,0,0,.65),0 0 22px rgba(245,197,24,.35);width:max-content;text-wrap:balance;pointer-events:none;opacity:0;text-align:center}
 #callout.pop{animation:pop 1.1s ease-out forwards}
-#callout.o{color:var(--red)}#callout.word{color:var(--blue);letter-spacing:2px}#callout.win{color:var(--yellow);font-size:clamp(44px,13vw,72px)}#callout.lose{color:var(--red);font-size:clamp(30px,9vw,48px)}
+#callout.o{color:var(--red)}#callout.word{color:var(--paint);letter-spacing:3px}#callout.win{color:var(--yellow);font-size:clamp(44px,13vw,72px)}#callout.lose{color:var(--red);font-size:clamp(30px,9vw,48px)}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
 #toast{position:fixed;left:50%;bottom:calc(var(--sab) + 20px);transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--paint);color:#15171c;font-weight:800;padding:8px 16px;border-radius:6px;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -239,7 +242,9 @@ body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{m
 .facts{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .facts li{background:var(--card);border-radius:10px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;line-height:1.15}
 .facts b{font-size:26px;color:var(--yellow)}
-.facts b.w{font:400 18px/1.4 'Bungee','Barlow',sans-serif;color:var(--blue)}
+.rounds{border-collapse:collapse;margin:12px auto 14px;font-variant-numeric:tabular-nums;line-height:1.1}.rounds th,.rounds td{padding:4px 0;text-align:center;font-weight:700;width:27px;font-size:15px}.rounds thead th{font:400 16px/1 'Bungee','Barlow',sans-serif;color:rgba(236,232,220,.25);padding-bottom:6px}
+.rounds thead .p{color:var(--blue)}.rounds thead .o{color:var(--red)}.rounds thead .e{color:#cfcabd}.rounds tbody th{width:auto;max-width:92px;text-align:left;padding-right:9px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounds tbody tr{border-top:1px solid rgba(236,232,220,.14)}
+.rounds .p th,.rounds .p .sum{color:var(--blue)}.rounds .o th,.rounds .o .sum{color:var(--red)}.rounds .sum{font:400 21px/1 'Bungee','Barlow',sans-serif;width:auto;min-width:34px;padding-left:9px;text-align:right}
 .facts span{font-size:13px;color:var(--dim)}
 .tw{height:58px;display:grid;place-items:center}
 .s-hub .h{margin:12px 0 6px;font-size:16px}.s-hub .tabs{margin-bottom:14px!important}.h small.was{color:var(--blue)}.h small.few{color:var(--yellow)}
@@ -334,7 +339,7 @@ body.lesson #info{min-height:0;pointer-events:none}body.lesson #hudBottom .top{m
 @media (min-width:700px){#modal{align-items:center}.sheet{border-radius:16px}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h3{font:400 22px/1.15 'Bungee','Barlow',sans-serif;margin:0 0 8px}
-.sheet p{margin:8px 0;color:#dcd8cd}
+.sheet p{margin:8px 0;color:#dcd8cd;overflow-wrap:anywhere}
 .sheet>.btn{width:100%;margin-top:10px}
 .detail{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .detail h3{margin:0 0 4px}
@@ -393,8 +398,9 @@ class RNG { // mulberry32
 
 // ===== CORE: the shared data file (data/keepsies.json) and helpers that read it =====
 const DATA = {
+  "version": "2026-12-25",
   "word": "GUMBALL",
-  "tuning": {"ring": 150, "steps_per_second": 120, "friction": 250, "drag": 0.55, "max_speed": 820, "curve": 2.7, "curve_fade": 0.85, "kick": 0.62, "kick_fade": 0.6, "deck": 15, "old_marbles": 4, "hand": 5, "rest": 3, "start_each": 5, "rerack_at": 3, "rerack_max": 3, "max_reracks": 3, "last_rack": 2, "loss_pay": 2, "think": 0.4, "lineup": 0.8, "sell_share": 0.4, "honey": 3, "bumper": 420},
+  "tuning": {"ring": 150, "steps_per_second": 120, "friction": 250, "drag": 0.55, "max_speed": 820, "curve": 2.7, "curve_fade": 0.85, "kick": 0.62, "kick_fade": 0.6, "deck": 15, "old_marbles": 4, "hand": 5, "rest": 3, "start_each": 5, "ring_low": 4, "ring_full": 10, "think": 0.4, "lineup": 0.8, "sell_share": 0.4, "honey": 3, "bumper": 420},
   "marble_defaults": {"r": 10, "m": 1, "e": 0.92, "power": 1},
   "rarity": {
     "plain": {"name": "Plain", "color": "#c9c3b6", "price": 2, "order": 0},
@@ -451,23 +457,23 @@ const DATA = {
     "firecracker": {"name": "Firecracker", "rarity": "common", "kind": "blast", "desc": "Pops with a small blast on each of its first 3 hits.", "look": {"pat": "bands", "c1": "#e8202f", "c2": "#ffe066", "em": "spark"}},
     "splitter": {"name": "Splitter", "rarity": "common", "price": 5, "kind": "split", "desc": "Multiplies on impact: splits into 3 marbles on its first hit.", "look": {"pat": "solid", "c1": "#ff5fa2", "c2": "#ffd1e6", "em": "split"}},
     "bouncer": {"name": "Superball", "rarity": "common", "kind": "roll", "desc": "Rubbery. Gets faster with each of its first 5 hits.", "look": {"pat": "speckle", "c1": "#7b4dff", "c2": "#ffe066", "c3": "#39d0ff"}, "e": 0.97},
-    "scatter": {"name": "Scattershot", "rarity": "common", "price": 6, "kind": "split", "desc": "Fires as 5 pellets in a tight spread.", "look": {"pat": "solid", "c1": "#3c4350", "c2": "#a9b4c4", "em": "pellets"}},
+    "scatter": {"name": "Scattershot", "rarity": "common", "price": 7, "kind": "split", "desc": "Fires as 5 pellets in a tight spread.", "look": {"pat": "solid", "c1": "#3c4350", "c2": "#a9b4c4", "em": "pellets"}},
     "newton": {"name": "Newton", "rarity": "common", "kind": "push", "desc": "Stops dead and hands all its speed to the first marble it hits.", "look": {"pat": "solid", "c1": "#b8322f", "c2": "#ffd9c7", "c3": "#6fae3a", "em": "apple"}},
     "snowball": {"name": "Snowball", "rarity": "common", "price": 5, "kind": "heavy", "desc": "Grows bigger and heavier the farther it rolls.", "look": {"pat": "snow", "c1": "#f3f8ff", "c2": "#c9dcf2"}, "r": 8, "m": 0.8},
     "stinker": {"name": "Stinker", "rarity": "common", "kind": "push", "desc": "Smells so bad that nearby marbles scoot away from it.", "look": {"pat": "solid", "c1": "#1f1f24", "c2": "#ffffff", "c3": "#9bd33a", "em": "stripe"}},
-    "lemonade": {"name": "Lemonade Stand", "rarity": "common", "price": 5, "kind": "stay", "nest": 1.3, "desc": "Park it in the ring. It sells a cup for +1 point at the start of each of your turns, up to 3 cups.", "look": {"pat": "wedges", "c1": "#fff6c8", "c2": "#ffd23d", "c3": "#ffffff", "em": "lemon"}, "m": 2.6, "r": 11.5},
+    "lemonade": {"name": "Lemonade Stand", "rarity": "common", "price": 7, "kind": "stay", "nest": 1.3, "desc": "Park it in the ring. It sells a cup for +1 point at the start of each of your turns, up to 3 cups.", "look": {"pat": "wedges", "c1": "#fff6c8", "c2": "#ffd23d", "c3": "#ffffff", "em": "lemon"}, "m": 2.6, "r": 11.5},
     "flypaper": {"name": "Flypaper", "rarity": "common", "kind": "catch", "desc": "Leaves a sticky sheet at its first hit. It stops the next 3 marbles dead, until your next turn.", "look": {"pat": "solid", "glass": 0.62, "c1": "#d8a63a", "c2": "#fff0b8", "c3": "#3a2a12", "em": "fly"}},
     "banana": {"name": "Banana", "rarity": "common", "kind": "change", "desc": "Drops a peel at each of its first 3 hits. Whatever rolls over one goes skidding off somewhere else.", "look": {"pat": "solid", "c1": "#ffd84a", "c2": "#7a5418", "c3": "#fff6c8", "em": "banana"}},
     "brick": {"name": "Bricklayer", "rarity": "common", "kind": "change", "desc": "Lays a brick wall behind it as it rolls. The wall stands until your next turn.", "look": {"pat": "brick", "c1": "#b5452f", "c2": "#e8d9c4"}, "m": 1.3},
     "cherrybomb": {"name": "Cherry Bomb", "rarity": "uncommon", "price": 10, "kind": "blast", "desc": "Explodes on its first hit, blasting everything nearby.", "look": {"pat": "solid", "c1": "#d9142b", "c2": "#ffb3bd", "em": "bomb"}},
     "magnet": {"name": "Lodestone", "rarity": "uncommon", "kind": "push", "desc": "Magnetic. Drags nearby marbles along while it rolls.", "look": {"pat": "poles", "c1": "#e8333f", "c2": "#2f6bff"}},
     "ghost": {"name": "Ghost", "rarity": "uncommon", "kind": "roll", "desc": "Phases through marbles for its first stretch, then turns solid deep in the ring.", "look": {"pat": "solid", "glass": 0.56, "c1": "#dfe8ff", "c2": "#ffffff", "em": "ghost"}, "price": 5},
-    "zapper": {"name": "Tesla", "rarity": "uncommon", "price": 13, "kind": "blast", "desc": "Chain lightning on each of its first 3 hits, shoving up to 3 marbles.", "look": {"pat": "solid", "c1": "#1b2a8f", "c2": "#ffe94d", "em": "bolt"}},
+    "zapper": {"name": "Tesla", "rarity": "uncommon", "price": 16, "kind": "blast", "desc": "Chain lightning on each of its first 3 hits, shoving up to 3 marbles.", "look": {"pat": "solid", "c1": "#1b2a8f", "c2": "#ffe94d", "em": "bolt"}},
     "frost": {"name": "Frostbite", "rarity": "uncommon", "price": 10, "kind": "push", "desc": "Ices the ring on its first hit: everything slides much farther.", "look": {"pat": "glass", "glass": 0.55, "c1": "#bfefff", "c2": "#ffffff", "em": "flake"}},
     "ricochet": {"name": "Ricochet", "rarity": "uncommon", "kind": "roll", "desc": "Bounces off the inside of the ring line up to 3 times.", "look": {"pat": "rings", "c1": "#18c29c", "c2": "#e9fff8"}, "power": 1.15},
     "seeker": {"name": "Heat Seeker", "rarity": "uncommon", "kind": "roll", "desc": "Curves toward the nearest marble, then goes looking for the next one.", "look": {"pat": "solid", "c1": "#ff3d3d", "c2": "#ffffff", "em": "cross"}, "power": 1.15},
     "lucky": {"name": "Four-Leaf", "rarity": "uncommon", "price": 13, "kind": "earn", "desc": "Each knockout it causes has a 1 in 4 chance to pay 5×.", "look": {"pat": "solid", "glass": 0.58, "c1": "#1f9e4a", "c2": "#c8ffd8", "em": "clover"}},
-    "piggy": {"name": "Piggy Bank", "rarity": "uncommon", "price": 10, "kind": "earn", "desc": "+1 point each time you shoot it, and it gains +1 sell value per knockout.", "look": {"pat": "solid", "c1": "#ff9ec4", "c2": "#fff0f6", "em": "coin"}},
+    "piggy": {"name": "Piggy Bank", "rarity": "uncommon", "price": 16, "kind": "earn", "desc": "+1 point each time you shoot it, and it gains +1 sell value per knockout.", "look": {"pat": "solid", "c1": "#ff9ec4", "c2": "#fff0f6", "em": "coin"}},
     "boulder": {"name": "Boulder", "rarity": "uncommon", "price": 9, "kind": "heavy", "desc": "Huge and heavy. Nothing stops it.", "look": {"pat": "speckle", "c1": "#8a8478", "c2": "#cfc8b8", "c3": "#4b463e"}, "r": 14, "m": 4.2, "power": 1.1, "e": 0.8},
     "gum": {"name": "Bubblegum", "rarity": "uncommon", "price": 8, "kind": "push", "desc": "Sticks to the first 3 marbles it touches and drags them along.", "look": {"pat": "glass", "glass": 0.6, "c1": "#ff6fae", "c2": "#ffd3e6", "em": "goo"}, "r": 11, "m": 1.6},
     "timebomb": {"name": "Time Bomb", "rarity": "uncommon", "kind": "blast", "desc": "Blows up just over a second after you shoot it, wherever it is.", "look": {"pat": "solid", "c1": "#2b2f38", "c2": "#ff5a4e", "c3": "#f4f1ea", "em": "clock"}},
@@ -478,7 +484,7 @@ const DATA = {
     "hook": {"name": "Fishhook", "rarity": "uncommon", "price": 8, "kind": "push", "desc": "Hooks the first marble it hits and reels it in to where you shot from.", "look": {"pat": "solid", "c1": "#1779a8", "c2": "#e9f6ff", "em": "hook"}},
     "frog": {"name": "Bullfrog", "rarity": "uncommon", "price": 9, "kind": "catch", "desc": "When it stops, its tongue snaps up the nearest marble within reach. Then it hops home.", "look": {"pat": "speckle", "c1": "#4f9e3a", "c2": "#2f6b22", "c3": "#a6d96a", "em": "frog"}},
     "honey": {"name": "Honeypot", "rarity": "uncommon", "price": 10, "kind": "change", "desc": "When it stops or rolls out, honey floods the ring. Everything crawls until your next turn.", "look": {"pat": "solid", "glass": 0.72, "c1": "#e08a12", "c2": "#ffd46b", "em": "honey"}},
-    "band": {"name": "Rubber Band", "rarity": "rare", "price": 26, "kind": "change", "desc": "When it stops or rolls out, the line turns to rubber. Nothing can roll out until your next turn.", "look": {"pat": "strands", "c1": "#d8433a", "c2": "#ff9a8a", "c3": "#8a1f1a"}},
+    "band": {"name": "Rubber Band", "rarity": "rare", "price": 34, "kind": "change", "desc": "When it stops or rolls out, the line turns to rubber. Nothing can roll out until your next turn.", "look": {"pat": "strands", "c1": "#d8433a", "c2": "#ff9a8a", "c3": "#8a1f1a"}},
     "popcorn": {"name": "Popcorn", "rarity": "uncommon", "price": 9, "kind": "stay", "nest": 1.4, "desc": "Park it in the ring. At the start of your next turn it pops, and 10 kernels fly everywhere.", "look": {"pat": "stripes", "c1": "#ffffff", "c2": "#e8344e", "em": "kernels"}, "m": 2.4},
     "dog": {"name": "Guard Dog", "rarity": "uncommon", "price": 9, "kind": "stay", "nest": 0.8, "desc": "Park it in the ring. It fetches the first 2 of their shooters that come close, and you keep them.", "look": {"pat": "solid", "c1": "#a8703a", "c2": "#f2dcb8", "c3": "#2a1a10", "em": "dog"}, "r": 11, "m": 1.8},
     "chain": {"name": "Ball and Chain", "rarity": "uncommon", "price": 8, "kind": "push", "desc": "Chains the first 3 marbles it hits together. Knock one out and the rest go with it.", "look": {"pat": "steel", "c1": "#59616d", "em": "links"}, "m": 1.6},
@@ -494,12 +500,12 @@ const DATA = {
     "mirror": {"name": "Mirror", "rarity": "rare", "price": 18, "kind": "split", "desc": "Its reflection shoots from the far side of the ring at the same time.", "look": {"pat": "steel", "c1": "#9fd8ee", "em": "halves"}},
     "magpie": {"name": "Magpie", "rarity": "rare", "price": 16, "kind": "earn", "desc": "Each knockout also swipes a marble straight out of their pouch.", "look": {"pat": "solid", "c1": "#14161d", "c2": "#ffffff", "c3": "#2f8fff", "em": "bird"}, "m": 1.4},
     "saturn": {"name": "Saturn", "rarity": "rare", "price": 27, "kind": "split", "desc": "Two moons circle it, batting marbles aside, and fly off when it stops.", "look": {"pat": "bands", "c1": "#d9a864", "c2": "#a8713a", "em": "orbit"}},
-    "meteor": {"name": "Meteor", "rarity": "rare", "price": 22, "kind": "blast", "desc": "Flies over the ring and slams down in a crater. Shoot softer to land sooner.", "look": {"pat": "nebula", "c1": "#3a1c12", "c2": "#ff6a1f", "c3": "#ffd23d", "em": "crater"}, "r": 11, "m": 1.6},
-    "flytrap": {"name": "Venus Flytrap", "rarity": "rare", "price": 25, "kind": "catch", "nest": 1.4, "desc": "Park it in the ring. It eats the next marble to touch it, then chews until your next turn. Eats twice.", "look": {"pat": "solid", "c1": "#3f8f3a", "c2": "#ff5f7a", "c3": "#e9ffd0", "em": "jaws"}},
+    "meteor": {"name": "Meteor", "rarity": "rare", "price": 18, "kind": "blast", "desc": "Flies over the ring and slams down in a crater. Shoot softer to land sooner.", "look": {"pat": "nebula", "c1": "#3a1c12", "c2": "#ff6a1f", "c3": "#ffd23d", "em": "crater"}, "r": 11, "m": 1.6},
+    "flytrap": {"name": "Venus Flytrap", "rarity": "rare", "price": 18, "kind": "catch", "nest": 1.4, "desc": "Park it in the ring. It eats the next marble to touch it, then chews until your next turn. Eats twice.", "look": {"pat": "solid", "c1": "#3f8f3a", "c2": "#ff5f7a", "c3": "#e9ffd0", "em": "jaws"}},
     "whale": {"name": "Whale", "rarity": "rare", "price": 22, "kind": "catch", "desc": "Swallows the first 3 marbles it hits, then spouts them out in all directions when it stops.", "look": {"pat": "solid", "c1": "#2f6fb0", "c2": "#dff1ff", "c3": "#7fc8ff", "em": "tail"}, "r": 12.5, "m": 2.2},
     "sinkhole": {"name": "Sinkhole", "rarity": "rare", "price": 26, "kind": "catch", "desc": "When it stops, the street caves in and takes every marble around it.", "look": {"pat": "speckle", "c1": "#4a4b4e", "c2": "#77787a", "c3": "#2a2b2d", "em": "pit"}},
     "pinball": {"name": "Pinball", "rarity": "rare", "price": 24, "kind": "change", "desc": "On its first hit, 3 bumpers pop up and kick nearby marbles away. They stay until your next turn.", "look": {"pat": "steel", "c1": "#dfe6f2", "em": "bumper"}, "e": 0.97},
-    "zombie": {"name": "Zombie", "rarity": "rare", "price": 22, "kind": "push", "desc": "Bites the first 3 it hits, and bites spread. At the start of your next turn they all stagger out.", "look": {"pat": "solid", "c1": "#7fa36a", "c2": "#20301a", "c3": "#c8344a", "em": "zombie"}},
+    "zombie": {"name": "Zombie", "rarity": "rare", "price": 26, "kind": "push", "desc": "Bites the first 3 it hits, and bites spread. At the start of your next turn they all stagger out.", "look": {"pat": "solid", "c1": "#7fa36a", "c2": "#20301a", "c3": "#c8344a", "em": "zombie"}},
     "bigbang": {"name": "Big Bang", "rarity": "legendary", "price": 80, "kind": "blast", "desc": "On its first hit, explodes into 6 marbles flying in every direction.", "look": {"pat": "nebula", "c1": "#1a0b2e", "c2": "#ff5ad1", "c3": "#ffd23d", "em": "star"}},
     "juggernaut": {"name": "Juggernaut", "rarity": "legendary", "price": 45, "kind": "heavy", "desc": "Massive iron. Grows bigger and heavier with every hit.", "look": {"pat": "steel", "c1": "#6b7480", "em": "rivets"}, "r": 13, "m": 4.5, "e": 0.82, "power": 1.4},
     "kaleido": {"name": "Kaleidoscope", "rarity": "legendary", "kind": "earn", "desc": "Marbles it knocks out are claimed with a Holographic finish.", "look": {"pat": "tri", "c1": "#ff4f79", "c2": "#39d0ff", "c3": "#ffe066"}},
@@ -518,7 +524,7 @@ const DATA = {
        "goal": "out",
        "title": "Pull back and let go",
        "say": "Touch anywhere, pull back and let go. The dots show where your marble will roll. Knock one out of the ring.",
-       "good": "Out it goes! Every one you knock out lights a letter.",
+       "good": "Out it goes! Every one you knock out is a point.",
        "hand": ["catseye"],
        "ring": [["swirl", -53.0, -108.8, "o", ""], ["clearie", -27.2, -117.9, "o", ""], ["aggie", 0.0, -121.0, "o", ""], ["catseye", 27.2, -117.9, "o", ""], ["oxblood", 53.0, -108.8, "o", ""]]},
       {"key": "cancel",
@@ -566,9 +572,18 @@ const DATA = {
        "goal": "power",
        "title": "Use a power",
        "say": "Marbles with a spark have powers. Pick the Cherry Bomb from your hand and shoot it into the crowd.",
-       "good": "Boom! Powers win matches.",
+       "good": "Boom! One good shot can be worth a lot of points.",
        "hand": ["clearie", "swirl", "cherrybomb", "aggie", "catseye"],
-       "ring": [["clearie", 0, -58, "o", ""], ["swirl", -24, -72, "o", ""], ["aggie", 24, -72, "o", ""], ["catseye", 0, -84, "o", ""], ["bumblebee", -22, -98, "o", ""], ["oxblood", 22, -98, "o", ""], ["clearie", 0, -112, "o", "small"]]}
+       "ring": [["clearie", 0, -58, "o", ""], ["swirl", -24, -72, "o", ""], ["aggie", 24, -72, "o", ""], ["catseye", 0, -84, "o", ""], ["bumblebee", -22, -98, "o", ""], ["oxblood", 22, -98, "o", ""], ["clearie", 0, -112, "o", "small"]]},
+      {"key": "round",
+       "goal": "round",
+       "title": "Play a round",
+       "say": "A match has 7 rounds, one for each letter of GUMBALL. You shoot once, then they do. Take your shot.",
+       "wait": "Now Timmy shoots. Watch the score at the top.",
+       "good": "Round one is over, so the G lights up.",
+       "hand": ["swirl", "bouncer", "comet", "aggie", "catseye"],
+       "theirs": ["clearie", "oxblood", "swirl"],
+       "ring": [["clearie", -62, -22, "p", ""], ["aggie", 28, -72, "p", ""], ["swirl", 72, 12, "p", "small"], ["catseye", -22, 58, "p", ""], ["oxblood", -76, -78, "o", ""], ["bumblebee", 2, -14, "o", ""], ["swirl", -98, 34, "o", ""], ["clearie", 88, -58, "o", "big"], ["aggie", 46, 66, "o", ""]]}
     ],
     "hints": {"fired": "That one went off! Pull back, slide onto Cancel, then let go.",
               "bricks": "Bricks! Slide your marble around to the side first.",
@@ -577,20 +592,20 @@ const DATA = {
               "stayed": "You hit it, but it stayed in. Pull back farther.",
               "straight": "That one rolled straight. Move the red dot on the white ball first.",
               "plain": "That was a plain one. Pick the Cherry Bomb first."},
-    "end": {"title": "You’re ready!", "say": ["You and your opponent take turns. Your points light up GUMBALL, theirs take letters back. Light all 7 to win and keep every marble you knocked out.", "Buy marbles with powers in the shop and put them in your pouch. You’ll need them."]}
+    "end": {"title": "You’re ready!", "say": ["After 7 rounds, whoever has the most points wins and keeps every marble they knocked out. Take all of the other side’s marbles and you win on the spot.", "Your points are yours to spend in the shop, win or lose. Buy marbles with powers and put them in your pouch. You’ll need them."]}
   },
   "opponents": [
-    {"name": "Timmy", "short": "Timmy", "title": "Playground rookie", "reward": 10, "style": "rookie", "aim": 0.056, "pow": 0.112, "look": 4, "ambition": 1.3, "deck": ["clearie", "clearie", "clearie", "catseye", "catseye", "catseye", "swirl", "swirl", "aggie", "aggie", "bouncer", "snowball", "firecracker", "lemonade", "banana"], "finish_chance": 0, "face": {"skin": "#f2c49b", "hair": "#6b3b1f", "hat": "cap", "hatC": "#ff4f79", "mouth": "grin"}},
-    {"name": "Big Sue", "short": "Big Sue", "title": "Recess queen", "reward": 12, "style": "heavy", "aim": 0.125, "pow": 0.25, "look": 3, "ambition": 1.5, "deck": ["bumblebee", "bumblebee", "aggie", "aggie", "swirl", "clearie", "steelie", "steelie", "steelie", "snowball", "snowball", "brick", "brick", "boulder", "timebomb"], "finish_chance": 0.05, "face": {"skin": "#c98b5e", "hair": "#2a1a12", "hat": "buns", "hatC": "#2a1a12", "mouth": "smirk"}},
-    {"name": "The Twins", "short": "Twins", "plural": true, "title": "Double trouble", "reward": 14, "style": "wild", "aim": 0.068, "pow": 0.136, "look": 5, "ambition": 2.2, "deck": ["mirror", "mirror", "splitter", "splitter", "firecracker", "firecracker", "banana", "banana", "scatter", "scatter", "candle", "catseye", "catseye", "clearie", "clearie"], "finish_chance": 0.08, "face": {"skin": "#f5d0b0", "hair": "#e8b23a", "hat": "twins", "hatC": "#3fa8ff", "mouth": "grin"}},
-    {"name": "Alley Cat Vic", "short": "Vic", "title": "Back-alley shark", "reward": 16, "style": "keeper", "aim": 0.033, "pow": 0.066, "look": 6, "ambition": 2.3, "deck": ["magpie", "magpie", "copycat", "copycat", "stinker", "stinker", "cherrybomb", "flypaper", "hook", "steelie", "steelie", "comet", "peewee", "aggie", "oxblood"], "finish_chance": 0.1, "face": {"skin": "#e0a979", "hair": "#1b1b1f", "hat": "beanie", "hatC": "#4a4f5c", "mouth": "smirk", "extra": "stubble"}},
-    {"name": "Professor Glass", "short": "Glass", "title": "Mad scientist", "reward": 18, "style": "sharpshooter", "aim": 0.02, "pow": 0.04, "look": 12, "ambition": 2.9, "deck": ["shrink", "shrink", "newton", "newton", "zapper", "zapper", "zombie", "frost", "magnet", "prism", "chain", "seeker", "clearie", "catseye", "swirl"], "finish_chance": 0.14, "face": {"skin": "#f0c8a8", "hair": "#eeeeee", "hat": "wild", "hatC": "#eeeeee", "mouth": "o", "extra": "goggles"}},
-    {"name": "The Hustler", "short": "Hustler", "title": "Pool hall legend", "reward": 20, "style": "spin", "aim": 0.04, "pow": 0.08, "look": 12, "ambition": 3.6, "deck": ["wormhole", "wormhole", "pinball", "pinball", "lucky", "lucky", "boulder", "boulder", "hook", "ricochet", "gum", "steelie", "comet", "piggy", "bumblebee"], "finish_chance": 0.18, "face": {"skin": "#b9784e", "hair": "#111111", "hat": "tophat", "hatC": "#16161c", "mouth": "smirk", "extra": "mustache"}},
-    {"name": "Madame Mib", "short": "Mib", "title": "Fortune teller", "reward": 24, "style": "trickster", "aim": 0.018, "pow": 0.036, "look": 16, "ambition": 6, "deck": ["voodoo", "egg", "blackhole", "chaos", "chaos", "flytrap", "saturn", "cyclone", "hydra", "zombie", "band", "bean", "frog", "aggie", "swirl"], "finish_chance": 0.25, "face": {"skin": "#d79a6e", "hair": "#3b1238", "hat": "scarf", "hatC": "#a24dff", "mouth": "smile", "extra": "earrings"}},
-    {"name": "The Marble King", "short": "King", "title": "Ruler of the ring", "reward": 35, "style": "mastermind", "aim": 0.0045, "pow": 0.009, "look": 20, "ambition": 6, "deck": ["ufo", "sweeper", "kaleido", "juggernaut", "juggernaut", "juggernaut", "juggernaut", "whale", "sinkhole", "meteor", "boulder", "boulder", "boulder", "boulder", "steelie"], "finish_chance": 0.06, "face": {"skin": "#f1c7a0", "hair": "#8a5a2b", "hat": "crown", "hatC": "#ffcf3d", "mouth": "smirk", "extra": "beard"}}
+    {"name": "Timmy", "short": "Timmy", "title": "Playground rookie", "reward": 8, "style": "rookie", "aim": 0.079, "pow": 0.158, "look": 4, "ambition": 1.3, "deck": ["clearie", "clearie", "clearie", "catseye", "catseye", "catseye", "swirl", "swirl", "aggie", "aggie", "bouncer", "snowball", "firecracker", "lemonade", "banana"], "finish_chance": 0, "face": {"skin": "#f2c49b", "hair": "#6b3b1f", "hat": "cap", "hatC": "#ff4f79", "mouth": "grin"}},
+    {"name": "Big Sue", "short": "Big Sue", "title": "Recess queen", "reward": 9, "style": "heavy", "aim": 0.165, "pow": 0.33, "look": 3, "ambition": 1.5, "deck": ["bumblebee", "bumblebee", "aggie", "aggie", "swirl", "clearie", "steelie", "steelie", "steelie", "snowball", "snowball", "brick", "brick", "boulder", "timebomb"], "finish_chance": 0.05, "face": {"skin": "#c98b5e", "hair": "#2a1a12", "hat": "buns", "hatC": "#2a1a12", "mouth": "smirk"}},
+    {"name": "The Twins", "short": "Twins", "plural": true, "title": "Double trouble", "reward": 10, "style": "wild", "aim": 0.083, "pow": 0.166, "look": 5, "ambition": 2.2, "deck": ["mirror", "mirror", "splitter", "splitter", "firecracker", "firecracker", "banana", "banana", "scatter", "scatter", "candle", "catseye", "catseye", "clearie", "clearie"], "finish_chance": 0.08, "face": {"skin": "#f5d0b0", "hair": "#e8b23a", "hat": "twins", "hatC": "#3fa8ff", "mouth": "grin"}},
+    {"name": "Alley Cat Vic", "short": "Vic", "title": "Back-alley shark", "reward": 11, "style": "keeper", "aim": 0.021, "pow": 0.042, "look": 6, "ambition": 2.3, "deck": ["magpie", "magpie", "copycat", "copycat", "stinker", "stinker", "cherrybomb", "flypaper", "hook", "steelie", "steelie", "comet", "peewee", "aggie", "oxblood"], "finish_chance": 0.1, "face": {"skin": "#e0a979", "hair": "#1b1b1f", "hat": "beanie", "hatC": "#4a4f5c", "mouth": "smirk", "extra": "stubble"}},
+    {"name": "Professor Glass", "short": "Glass", "title": "Mad scientist", "reward": 12, "style": "sharpshooter", "aim": 0.024, "pow": 0.048, "look": 12, "ambition": 2.9, "deck": ["shrink", "shrink", "newton", "newton", "zapper", "zapper", "zombie", "frost", "magnet", "prism", "chain", "seeker", "clearie", "catseye", "swirl"], "finish_chance": 0.14, "face": {"skin": "#f0c8a8", "hair": "#eeeeee", "hat": "wild", "hatC": "#eeeeee", "mouth": "o", "extra": "goggles"}},
+    {"name": "The Hustler", "short": "Hustler", "title": "Pool hall legend", "reward": 13, "style": "spin", "aim": 0.033, "pow": 0.066, "look": 12, "ambition": 3.6, "deck": ["wormhole", "wormhole", "pinball", "pinball", "lucky", "lucky", "boulder", "boulder", "hook", "ricochet", "gum", "steelie", "comet", "piggy", "bumblebee"], "finish_chance": 0.18, "face": {"skin": "#b9784e", "hair": "#111111", "hat": "tophat", "hatC": "#16161c", "mouth": "smirk", "extra": "mustache"}},
+    {"name": "Madame Mib", "short": "Mib", "title": "Fortune teller", "reward": 14, "style": "trickster", "aim": 0.0175, "pow": 0.035, "look": 16, "ambition": 6, "deck": ["voodoo", "egg", "blackhole", "chaos", "chaos", "flytrap", "saturn", "cyclone", "hydra", "zombie", "band", "bean", "frog", "aggie", "swirl"], "finish_chance": 0.25, "face": {"skin": "#d79a6e", "hair": "#3b1238", "hat": "scarf", "hatC": "#a24dff", "mouth": "smile", "extra": "earrings"}},
+    {"name": "The Marble King", "short": "King", "title": "Ruler of the ring", "reward": 20, "style": "mastermind", "aim": 0.009, "pow": 0.018, "look": 20, "ambition": 10, "deck": ["voodoo", "voodoo", "sweeper", "sweeper", "egg", "egg", "ufo", "ufo", "meteor", "sinkhole", "kaleido", "juggernaut", "juggernaut", "juggernaut", "juggernaut"], "finish_chance": 0.06, "face": {"skin": "#f1c7a0", "hair": "#8a5a2b", "hat": "crown", "hatC": "#ffcf3d", "mouth": "smirk", "extra": "beard"}}
   ]
 };
-const WORD = DATA.word, WIN_PTS = WORD.length, TUNE = DATA.tuning;
+const WORD = DATA.word, ROUNDS = WORD.length, TUNE = DATA.tuning; // a match is one round for each letter
 const RARITY = DATA.rarity, SIZES = DATA.sizes, EDITIONS = DATA.finishes, MARBLES = DATA.marbles, STYLES = DATA.styles, OPPONENTS = DATA.opponents;
 const PHYS = { R: TUNE.ring, STEP: 1 / TUNE.steps_per_second, FRIC: TUNE.friction, DAMP: TUNE.drag, MAX_SPEED: TUNE.max_speed };
 
@@ -649,8 +664,8 @@ function stockUp(owned, opp, rng) { // fills an opponent up to a full deck with 
   }
   return out;
 }
-// The points a match pays: what you held at the end plus a bonus for winning, or for losing, a little for each marble you knocked out.
-const payFor = (result, opp) => result.points + (result.winner === 'p' ? opp.reward : result.reason === 'forfeit' ? 0 : TUNE.loss_pay * result.claimed.length);
+// The points a match pays: every point you scored is yours to spend, win or lose, and winning adds a bonus. Walking out pays nothing.
+const payFor = (result, opp) => (result.reason === 'forfeit' ? 0 : result.score.p + (result.winner === 'p' ? opp.reward : 0));
 function settleUp(owned, result) { // what an opponent owns after a match: it loses what you won, or keeps what it took
   const won = result.winner === 'p';
   for (const i of won ? result.claimed : result.lost) i.yours = !won;
@@ -663,7 +678,7 @@ function opponentFor(tier, diff = 'normal') {
   const count = OPPONENTS.length, base = OPPONENTS[tier % count], loop = Math.floor(tier / count), d = DATA.difficulty[diff] || DATA.difficulty.normal, least = d.steadiest || 0; // steadiest: nobody's aim is better than this
   let edge = 1; for (let i = 0; i < loop; i++) edge *= 0.85; // rematches aim better
   return {
-    ...base, tier, loop, marbles: null, title: loop ? `Rematch ${loop + 1}: ${base.title.toLowerCase()}` : base.title, // marbles: its deck; left out, it gets a fresh one
+    ...base, tier, loop, level: diff, marbles: null, title: loop ? `Rematch ${loop + 1}: ${base.title.toLowerCase()}` : base.title, // marbles: its deck; left out, it gets a fresh one
     reward: base.reward + 6 * loop, finish_chance: Math.min(0.6, base.finish_chance + 0.1 * loop),
     skill: { aim: Math.max(base.aim * d.aim * edge, least), pow: Math.max(base.pow * d.aim * edge, 2 * least), look: Math.round(base.look * d.look), ambition: base.ambition * d.ambition + loop },
   };
@@ -1583,7 +1598,7 @@ class Ring {
     this.played[by] = b.abKey;
   }
   begin(by, inst, body, x, y, vx, vy, more = {}) { // wake: not a turn, but a marble in the ring waking up. eaten: a trap has the shooter. loan: it was never on the ring
-    this.shot = { by, inst, type: inst.type, body, t: 0, kos: 0, first: 0, koBonus: 0, lucky: false, piggy: false, gild: null, steal: false, taken: 0, gained: 0, eaten: false, wake: false, loan: false, launch: { x, y, vx, vy }, ...more };
+    this.shot = { by, inst, type: inst.type, body, t: 0, kos: 0, first: 0, koBonus: 0, lucky: false, piggy: false, gild: null, steal: false, gained: 0, eaten: false, wake: false, loan: false, launch: { x, y, vx, vy }, ...more };
     this.frost = false; this.shotT = 0; this.timers = []; this.nth++;
     for (const b of this.bodies) if (b.role === 'block') b.ab.n = 0; // bumpers have a few kicks in them each shot
   }
@@ -1796,7 +1811,7 @@ class Ring {
   }
 }
 
-// ===== CORE: a match. Whose turn it is, hands and decks, the GUMBALL tug-of-war, re-racks, winning and losing. =====
+// ===== CORE: a match. Whose turn it is, hands and decks, the seven rounds, topping up the ring, winning and losing. =====
 // (On screen a deck is called a pouch.)
 // Use it like this:
 //   const opp = opponentFor(0); opp.marbles = bestDeck(theirMarbles);   // leave opp.marbles out and it gets a fresh deck
@@ -1804,23 +1819,28 @@ class Ring {
 //   every frame:   m.update(dt);  show and clear m.events;  draw m.bodies
 //   to shoot:      m.flick({ slot, px, py, ux, uy, power, s, t })   while m.phase === 'aim'
 //   when finished: m.phase === 'over', then read m.result
-// Sides: 'p' is you, 'o' is the opponent. m.v is the score: above 0 you are spelling GUMBALL, below 0 they are.
+// Sides: 'p' is you, 'o' is the opponent. In every round you each take one shot. There's a round for each letter of GUMBALL, and
+// whoever has the most points after the last one wins. If it's tied they play on until it isn't. Taking every marble the other side
+// has wins on the spot. m.score = { p, o }, m.round = the round being played, m.rounds = the points in each one so far.
 class Match extends Ring {
   constructor(o) {
     super(o.seed);
-    this.opp = o.opp; this.autoSkill = o.autoSkill || null; // autoSkill: lets the computer play your side too (tests, demos)
+    this.seed = o.seed; this.opp = o.opp; this.autoSkill = o.autoSkill || null; // autoSkill: lets the computer play your side too (tests, demos)
     this.p = { id: 'p', cpu: !!o.autoplay, turns: 0, hand: new Array(TUNE.hand).fill(null), bag: o.marbles.slice(), rest: [] }; // both sides play by the same rules
     this.o = { id: 'o', cpu: !o.opp.human, turns: 0, hand: new Array(TUNE.hand).fill(null), bag: [], rest: [] };                // bag = what's left of the deck, rest = marbles shot too recently to draw: { inst, until }
-    this.v = 0; this.turn = 'p'; this.phase = 'aim'; this.phaseT = 0; // phase: aim, think, lineup, roll, over
+    this.score = { p: 0, o: 0 }; this.rounds = [{ p: 0, o: 0 }]; this.turn = 'p'; this.phase = 'aim'; this.phaseT = 0; // phase: aim, think, lineup, roll, over
     this.plan = null; this.planner = null; this.shots = 0; this.reracks = 0; this.result = null; this.wakers = []; this.news = {};
-    this.o.bag = (o.opp.marbles || stockUp([], o.opp, this.rng)).slice();
+    this.o.bag = (o.opp.marbles || stockUp([], o.opp, new RNG(o.seed + 1))).slice(); // dealt with other dice, so the match plays out the same if you hand it that pouch
     for (const s of [this.p, this.o]) for (const i of s.bag) i.home = s.id;
+    this.given = { p: this.p.bag.slice(), o: this.o.bag.slice() }; // the pouches as they came. With the seed and your shots, that's the whole match
     const n = Math.min(TUNE.start_each, Math.floor(Math.min(this.p.bag.length, this.o.bag.length) / 2));
     const theirs = this.take(this.o, n), mine = this.take(this.p, n); // the ring starts with the same number from each deck, and the rest are for shooting
     this.rack(theirs, 'o', 0); this.rack(mine, 'p', 0);
     this.beginTurn({ first: true }); // you always shoot first
   }
   side(id) { return id === 'p' ? this.p : this.o; }
+  get round() { return this.rounds.length; } // 1 to 7, and more only while it's tied
+  get lead() { return this.score.p - this.score.o; } // how far ahead you are, below 0 if they are
 
   // ---------- marbles ----------
   shootersLeft(id) { const s = this.side(id); return s.bag.length + s.rest.length + s.hand.filter(Boolean).length; }
@@ -1856,25 +1876,24 @@ class Match extends Ring {
       if (born) this.emit('racked', { x: bx, y: by, r, owner });
     });
   }
-  // When the ring runs low both sides put marbles in from their own bags. A bare ring ends the match.
+  // When the ring runs low both sides top it up from their own bags, with the same number each if they can.
   restock() {
-    const ante = this.bodies.filter((b) => b.role === 'ante' && b.alive && !b.out).length;
+    const now = this.inRing().length;
     let racked = null;
-    if (ante <= TUNE.rerack_at && !this.lastRack()) {
-      const n = (s) => Math.min(TUNE.rerack_max, Math.floor((s.bag.length + s.rest.length) / 2)), mine = this.take(this.p, n(this.p)), theirs = this.take(this.o, n(this.o));
-      if (mine.length + theirs.length) {
-        this.rack(theirs, 'o', this.time); this.rack(mine, 'p', this.time);
+    if (now <= TUNE.ring_low) {
+      const has = (s) => s.bag.length + s.rest.length, want = TUNE.ring_full - now, more = this.holdings('p').length >= this.holdings('o').length; // an odd one comes from whoever has more
+      let mine = Math.min(more ? Math.ceil(want / 2) : Math.floor(want / 2), has(this.p));
+      const theirs = Math.min(want - mine, has(this.o)); mine = Math.min(want - theirs, has(this.p));
+      const a = this.take(this.p, mine), b = this.take(this.o, theirs);
+      if (a.length + b.length) {
+        this.rack(b, 'o', this.time); this.rack(a, 'p', this.time);
         this.reracks++;
-        racked = { p: mine.length, o: theirs.length, last: this.lastRack() };
+        racked = { p: a.length, o: b.length };
       }
     }
-    if (!this.inRing().length) {
-      const lead = this.v !== 0 ? (this.v > 0 ? 'p' : 'o') : this.holdings('p').length >= this.holdings('o').length ? 'p' : 'o';
-      this.finish(lead, 'ring empty');
-    }
+    if (!this.inRing().length) this.finish(this.lead ? (this.lead > 0 ? 'p' : 'o') : this.holdings('p').length >= this.holdings('o').length ? 'p' : 'o', 'points'); // nothing left to shoot at
     return racked;
   }
-  lastRack() { return this.reracks >= TUNE.max_reracks; } // both sides have put in all they may: shooters come home from now on, and points count TUNE.last_rack times
   // Out of shooters but some of yours are still in the ring: pick up the one nearest the line and shoot that
   scoop(s) {
     let best = null, bd = -1;
@@ -1896,7 +1915,7 @@ class Match extends Ring {
     fill();
     if (!s.hand.some(Boolean) && s.rest.length) { for (const q of s.rest) s.bag.push(q.inst); s.rest = []; fill(); } // nothing else to shoot: their rest is over
     if (!s.hand.some(Boolean)) {
-      if (!this.scoop(s)) return this.finish(this.turn === 'p' ? 'o' : 'p', 'out of marbles');
+      if (!this.scoop(s)) return this.finish(this.turn === 'p' ? 'o' : 'p', 'all marbles');
       e.scoop = true; e.racked = this.restock();
       if (this.phase === 'over') return;
     }
@@ -1922,7 +1941,7 @@ class Match extends Ring {
     const s = this.side(this.turn), e = this.news;
     this.setPhase(s.cpu ? 'think' : 'aim');
     if (s.cpu) this.planner = new Planner(this, this.turn);
-    this.emit('turn', { by: this.turn, first: !!e.first, scoop: !!e.scoop, racked: e.racked || null });
+    this.emit('turn', { by: this.turn, first: !!e.first, scoop: !!e.scoop, racked: e.racked || null, round: this.round });
   }
   // A shot. (px, py) = unit vector from the middle of the ring to where the shooter sits, (ux, uy) = aim direction,
   // power 0 to 1, s and t = spin. This is all another player would need to send for the same shot to play out for both.
@@ -1972,13 +1991,11 @@ class Match extends Ring {
     this.award(by, koPoints(sh, b.inst.ed) * (jackpot ? 5 : 1), b.x, b.y, { jackpot, captured: taken && (by === 'o' || b.role === 'stranded') });
   }
   bonusPoint(why) { const L = this.shot.launch; this.award(this.shot.by, 1, L.x, L.y, { why }); }
-  // Your points light letters. Their points take yours back first, then start spelling it for them.
   award(by, pts, x, y, e) {
-    if (this.lastRack()) pts *= TUNE.last_rack; // the end game counts for more, so matches don't drag on
-    const sh = this.shot, sign = by === 'p' ? 1 : -1, was = this.v, held = Math.max(0, -sign * was); // letters the other side holds
-    this.v = was + sign * pts;
-    if (by === sh.by) { sh.taken += Math.min(pts, held); sh.gained += pts; }
-    this.emit('points', { by, pts, x, y, was, now: this.v, taken: Math.min(pts, held), why: e.why || '', jackpot: !!e.jackpot, captured: !!e.captured });
+    const was = this.score[by];
+    this.score[by] = was + pts; this.rounds[this.round - 1][by] += pts;
+    if (by === this.shot.by) this.shot.gained += pts;
+    this.emit('points', { by, pts, x, y, was, now: this.score[by], why: e.why || '', jackpot: !!e.jackpot, captured: !!e.captured });
   }
 
   // ---------- end of a shot ----------
@@ -1988,32 +2005,40 @@ class Match extends Ring {
     for (const c of this.bodies) if (c.inside) { c.inside = 0; c.ghost = false; c.pinned = false; }
     const stays = b.alive && !b.out && hypot(b.x, b.y) < PHYS.R;
     if (sh.eaten || sh.loan) { // not ours to put away
-    } else if (stays && b.abKey !== 'boomerang' && !this.lastRack()) { // stuck in the ring: up for grabs, though some have a use for it (see trap, watch and wake in 04_abilities.js)
+    } else if (stays && b.abKey !== 'boomerang') { // stuck in the ring: up for grabs, though some have a use for it (see trap, watch and wake in 04_abilities.js)
       b.role = 'stranded'; b.active = false; b.ghost = false; b.pinned = false; b.spinS = 0; b.spinT = 0;
       if (!sh.wake) this.emit('stranded', { x: b.x, y: b.y, by: sh.by, type: b.abKey });
-    } else { // after the last re-rack shooters always come home, so the ring runs dry
+    } else {
       if (b.abKey === 'boomerang') side.bag.push(sh.inst); else this.retire(side, sh.inst); // a Boomerang never needs a rest
       if (b.alive && !b.out) { b.out = true; b.outT = 0.2; if (stays) this.emit('flyhome', { x: b.x, y: b.y, by: sh.by }); }
     }
     this.bodies = this.bodies.filter((c) => c.alive);
     this.shot = null; this.frost = false;
-    if (this.v >= WIN_PTS) return this.finish('p', 'word');
-    if (this.v <= -WIN_PTS) return this.finish('o', 'word');
-    if (sh.gained > 0) {
-      const leads = sh.by === 'p' ? this.v > 0 : this.v < 0;
-      if (leads || sh.taken > 0) this.emit('word', { by: sh.by, leads, n: Math.abs(this.v) });
-    }
+    for (const id of ['p', 'o']) if (!this.holdings(id).length) return this.finish(id === 'p' ? 'o' : 'p', 'all marbles');
+    if (!sh.wake && this.turnDone(sh.by)) return;
     const racked = this.restock();
     if (this.phase === 'over') return;
     if (sh.wake) { this.news.racked = racked || this.news.racked; return this.nextWaker(); } // that was only a marble waking up
     this.turn = sh.by === 'p' ? 'o' : 'p';
     this.beginTurn({ racked });
   }
+  turnDone(by) { // that shot counted as a turn. Was it the last one?
+    const last = this.round >= ROUNDS;
+    if (by === 'p') { // if they're ahead after your last shot, they needn't take theirs
+      if (!last || this.lead >= 0) return false;
+      this.emit('round', { n: this.round, ...this.rounds[this.round - 1] });
+    } else {
+      this.emit('round', { n: this.round, ...this.rounds[this.round - 1] });
+      if (!last || !this.lead) { this.rounds.push({ p: 0, o: 0 }); return false; }
+    }
+    this.finish(this.lead > 0 ? 'p' : 'o', 'points');
+    return true;
+  }
   finish(winner, reason) {
     const p = this.holdings('p'), o = this.holdings('o');
     this.shot = null; this.setPhase('over');
     this.result = {
-      winner, reason, points: Math.max(0, this.v),
+      winner, reason, score: { ...this.score }, rounds: this.rounds.map((r) => ({ ...r })),
       claimed: p.filter((i) => i.home !== 'p'), // theirs that you hold: yours to keep if you won
       lost: o.filter((i) => i.home === 'p'),    // yours that they hold: theirs to keep if you lost (settleUp does their side)
       left: { p: p.length, o: o.length },
@@ -2068,6 +2093,7 @@ class Planner {
     this.targets = m.bodies.filter((b) => wanted(b, id)); this.solid = m.bodies.filter((b) => b.alive && !b.out);
     this.company = this.targets.map((t) => this.targets.filter((o) => o !== t && hypot(o.x - t.x, o.y - t.y) < 55).length); // how many others sit close by
     this.grip = m.grip(); // above 1, everything needs a harder shot
+    this.final = m.round >= ROUNDS; // its last shot, so there's no use setting anything up for the next one
     const list = [], picks = this.choose();
     this.slot = picks[0];
     for (const slot of picks) this.lineUp(slot, list);
@@ -2108,7 +2134,7 @@ class Planner {
         list.push({ slot, x, y, ux: (T.x - x) / d, uy: (T.y - y) / d, v: Math.min(maxV, crowd === 'land' ? speedToArrive(LANDS, d * this.grip) : speedFor(Math.max(10, d - T.r) * this.grip)), s: 0, t: 0, score: 0.7 + this.company[k] * 0.2 + rng.range(0, 0.05) });
       }
     });
-    if (crowd === 'stay') for (let q = 0; q < 6; q++) { // one that's worth leaving in the ring: roll it to a quiet spot
+    if (crowd === 'stay' && !this.final) for (let q = 0; q < 6; q++) { // one that's worth leaving in the ring: roll it to a quiet spot
       const [dx, dy] = rng.dir(), x = dx * L, y = dy * L, [ex, ey] = rng.dir(), far = rng.range(0, PHYS.R * 0.5), tx = ex * far, ty = ey * far, d = hypot(tx - x, ty - y);
       let blocked = 0;
       for (const o of this.solid) if (segDist(x, y, tx, ty, o.x, o.y) < r + o.r) blocked++;
@@ -2132,11 +2158,12 @@ class Planner {
     const q = this.trial, b = q.shooter;
     for (let n = 0; n < 60 && q.shot; n++) q.tick(PHYS.STEP * 2);
     if (q.shot && q.shotT < 5) return;
-    const far = hypot(b.x, b.y), stays = b.alive && !b.out && far < PHYS.R && b.abKey !== 'boomerang' && !m.lastRack(); // left in the ring, it's up for grabs
+    const far = hypot(b.x, b.y), stays = b.alive && !b.out && far < PHYS.R && b.abKey !== 'boomerang'; // left in the ring, it's up for grabs
     const nest = stays ? (MARBLES[b.abKey] && MARBLES[b.abKey].nest) || 0 : 0; // but some want to be there, well away from the line
     let nudge = 0, bites = 0; // moving marbles toward the line helps next time
     for (const o of q.bodies) if (o !== b && wanted(o, id)) { nudge += clamp((hypot(o.x, o.y) - o.was) / PHYS.R, -0.5, 1); if (o.bit === id) bites++; }
-    const val = Math.min(q.points + st.steal * q.took, this.skill.ambition) + (nest ? nest * (1.1 - (0.6 * far) / PHYS.R) : stays ? -st.safe * (m.shootersLeft(id) <= 3 ? 3 : 1) : 0) + bites * 0.45 - (q.lost ? 0.6 : 0)
+    const later = this.final ? 0 : (nest ? nest * (1.1 - (0.6 * far) / PHYS.R) : stays ? -st.safe * (m.shootersLeft(id) <= 3 ? 3 : 1) : 0) + bites * 0.45;
+    const val = Math.min(q.points + st.steal * q.took, this.skill.ambition) + later - (q.lost ? 0.6 : 0)
       + nudge * 0.25 + c.score * st.sure + (c.s ? st.flair : 0) + (st.whim ? m.rng.range(0, st.whim) : 0);
     if (val > this.bestVal) { this.bestVal = val; this.best = c; }
     this.trial = null; this.i++; this.done = this.i >= this.pool.length;
@@ -2159,8 +2186,8 @@ class Planner {
 // about the two things that aren't shots:
 //   lesson.did('cancel')    a pull was called off
 //   lesson.did('tap', b)    a marble in the ring was tapped
-// phase: aim (your go), look (nothing to shoot, only marbles to tap), roll, good (done), again (not quite: show the hint), over (that
-// was the last one). good and again wait for a button, so nobody is rushed: call lesson.go() when it's pressed.
+// phase: aim (your go), look (nothing to shoot, only marbles to tap), roll, think and lineup (they're about to shoot: show now.wait),
+// good (done), again (not quite: show the hint), over (that was the last one). good and again wait for a button, so nobody is rushed: call lesson.go() when it's pressed.
 const LESSONS = DATA.tutorial.steps;
 class Lesson extends Match {
   constructor() {
@@ -2171,9 +2198,10 @@ class Lesson extends Match {
   get now() { return LESSONS[this.at]; }
   load() { // sets this step out, as often as it takes
     const S = this.now, { p, o } = this;
-    this.bodies = []; this.fields = []; this.timers = []; this.events = []; this.shot = null; this.frost = false; this.v = 0; this.seen = { p: false, o: false };
+    this.bodies = []; this.fields = []; this.timers = []; this.events = []; this.shot = null; this.frost = false; this.seen = { p: false, o: false }; this.score = { p: 0, o: 0 }; this.rounds = [{ p: 0, o: 0 }];
     for (const s of [p, o]) { s.bag = []; s.rest = []; s.hand = new Array(TUNE.hand).fill(null); }
     S.hand.forEach((type, i) => { p.hand[i] = mkInst(type); });
+    (S.theirs || []).forEach((type, i) => { o.hand[i] = mkInst(type, null, '', 'o'); });
     S.ring.forEach(([type, x, y, owner, sz], i) => this.add(bodyFromInst(mkInst(type, null, sz, owner), { x, y, owner, role: 'ante', born: this.time + i * 0.04 })));
     for (const [x, y, ux, uy] of S.wall || []) this.block('brick', 'o', x, y, 8, 99, ux, uy);
     this.turn = 'p'; this.setPhase(S.goal === 'tap' ? 'look' : 'aim');
@@ -2205,6 +2233,11 @@ class Lesson extends Match {
   }
   settled() {
     const sh = this.shot, { goal } = this.now, q = this.last;
+    if (goal === 'round') { // a real one: your shot, then theirs
+      super.settled();
+      if (sh.by === 'o' && this.phase === 'aim') this.judge('');
+      return;
+    }
     for (const b of this.bodies) if (b === sh.body || b.role === 'clone') b.alive = false;
     this.bodies = this.bodies.filter((b) => b.alive);
     this.shot = null; this.frost = false;
@@ -3273,7 +3306,7 @@ const FX = {
     this.focus(x, y, 1.2 + Math.min(0.22, speed / 3500), 0.55);
     this.shake(Math.min(5, speed / 200));
   },
-  finale(x, y, color) { // the point that completes GUMBALL
+  finale(x, y, color) { // the point that takes the lead with the very last shot
     this.hitstop(0.5, 0.02, true); this.slow(1.5, 0.2);
     this.cam.hold = 0; this.focus(x, y, 1.7, 1.4);
     this.flash(0.35, '#ffffff'); this.shake(8);
@@ -3445,20 +3478,13 @@ const SHOW = {
     else FX.focus(e.x, e.y, 1.14, 0.35);
     if (e.by === 'p') buzz(12);
   },
-  points(e) {
-    const sign = e.by === 'p' ? 1 : -1, label = '+' + e.pts + (e.jackpot ? ' jackpot' : '') + (e.why ? ' ' + WHY[e.why] : e.captured ? ' captured' : '');
+  points(e, m) {
+    const label = '+' + e.pts + (e.jackpot ? ' jackpot' : '') + (e.why ? ' ' + WHY[e.why] : e.captured ? ' captured' : '');
     const col = e.by === 'p' ? (e.pts >= 10 ? '#ff86c8' : e.pts >= 4 ? '#ffe066' : e.pts >= 2 ? '#7fd4ff' : '#ffffff') : TINT.o;
     FX.text(e.x, e.y - 6, label, col, e.pts >= 10 ? 15 : 12);
-    const from = worldToScreen(e.x, e.y), home = UI.labelPos(e.by);
-    let n = 0;
-    for (let k = e.was + sign; sign > 0 ? k <= e.now : k >= e.now; k += sign) {
-      const lit = sign * k; // above 0 the shooter lights letter lit-1; otherwise the other side loses one
-      if (lit > 0 && lit <= WIN_PTS) { const t = UI.letterPos(lit - 1); if (t) FX.fly(from[0], from[1], t[0], t[1], SIDE_COLOR[e.by], 0.5 + n * 0.08); }
-      else if (lit <= 0) { const f = UI.letterPos(-lit); if (f && home) FX.fly(f[0], f[1], home[0], home[1], SIDE_COLOR[e.by], 0.6 + n * 0.08, true); }
-      n++;
-    }
-    if (e.taken > 0) FX.text(e.x, e.y + 10, (e.by === 'p' ? 'took back ' : 'takes back ') + e.taken, TINT[e.by], 10);
-    if (Math.abs(e.now) >= WIN_PTS && Math.abs(e.was) < WIN_PTS) FX.finale(e.x, e.y, SIDE_COLOR[e.by]);
+    const from = worldToScreen(e.x, e.y), to = UI.scorePos(e.by);
+    for (let n = 0; n < Math.min(e.pts, 8); n++) FX.fly(from[0], from[1], to[0], to[1], SIDE_COLOR[e.by], 0.5 + n * 0.08);
+    if (!m.now && e.by === 'o' && m.turn === 'o' && m.round >= ROUNDS && e.was <= m.score.p && e.now > m.score.p) FX.finale(e.x, e.y, SIDE_COLOR.o); // their last shot, and it puts them ahead
     Sound.coin();
     if (e.jackpot) { FX.leaves(e.x, e.y, 12); Sound.jackpot(); }
   },
@@ -3477,23 +3503,26 @@ const SHOW = {
   },
   scoop(e) { FX.poof(e.x, e.y, SIDE_COLOR[e.by]); flyTo(e.x, e.y, e.by); FX.text(e.x, e.y - 14, 'picked back up', TINT[e.by], 9); },
   racked(e) { FX.dust(e.x, e.y, 6, 45); FX.ring(e.x, e.y, e.r, e.r + 10, e.owner === 'p' ? SIDE_COLOR.p : '#e9e4d6', 1.5, 0.4); },
-  turn(e, m) {
-    const you = e.by === 'p', who = you ? 'Your shot' : m.opp.name + "'s shot", r = e.racked;
-    if (e.first) return UI.banner(m.bodies.some((b) => b.inst && b.inst.yours) ? 'Your shot. Blue dots mark your old marbles.' : 'Your shot · spell ' + WORD, 'p');
-    const sticky = m.has('honey') ? ' The ring is full of honey.' : '', stretchy = m.has('band') ? ' Nothing can roll out.' : '';
-    Sound.turn();
-    if (e.scoop) UI.banner(you ? 'Out of shooters! You picked one of yours back up out of the ring.' : m.opp.name + ' is out of shooters and picks one back up out of the ring.', e.by);
-    else if (!r) UI.banner(who + (sticky || stretchy ? '.' + sticky + stretchy : ''), e.by);
-    else if (!r.last) UI.banner(`Re-rack: you put in ${r.p}, ${m.opp.name} ${r.o} · ${you ? 'your shot' : who}`, 'o');
-    else { // the end game
-      const times = TUNE.last_rack; UI.banner(`Last re-rack: you put in ${r.p}, ${m.opp.name} ${r.o}. ${times > 1 ? `Every point counts ${times === 2 ? 'double' : times + ' times'} now, and` : 'From now on'} shooters come home.`, 'o');
-      if (times > 1) UI.callout(times === 2 ? 'DOUBLE POINTS!' : `POINTS ×${times}!`, 'win');
-    }
+  round(e, m) { // both have shot: the next letter lights up
+    UI.paintRounds(m, e.n, true);
+    if (!m.now && e.n < ROUNDS) UI.callout(WORD.slice(0, e.n), 'word');
   },
-  word(e) { const c = e.by === 'p' ? 'word' : 'o'; UI.callout(e.leads ? WORD.slice(0, e.n) + '!' : e.by === 'p' ? 'TOOK IT BACK!' : 'TAKEN BACK!', c); },
+  turn(e, m) {
+    const you = e.by === 'p', name = m.opp.name, r = e.racked, n = e.round, last = n >= ROUNDS, who = `${name}'s ${last ? 'last ' : ''}shot`;
+    if (m.now) { if (!you) Sound.turn(); return Coach.paint(); } // the tutorial's card says whose shot it is
+    const by = Math.abs(m.lead), stand = m.lead > 0 ? `You’re ${by} ahead.` : m.lead < 0 ? `You’re ${by} behind.` : 'It’s tied.';
+    const go = !you ? who : n > ROUNDS ? 'Still tied! One more round, your shot' : last ? `Last round! ${stand}` : `Round ${n} of ${ROUNDS}, your shot`;
+    if (e.first) return UI.banner(m.bodies.some((b) => b.inst && b.inst.yours) ? 'Round 1. Blue dots mark your old marbles.' : go, 'p');
+    const sticky = m.has('honey') ? ' The ring is full of honey.' : '', stretchy = m.has('band') ? ' Nothing can roll out.' : '', dot = /[.!]$/.test(go) ? '' : '.';
+    Sound.turn();
+    if (e.scoop) UI.banner(you ? 'Out of shooters! You picked one of yours back up out of the ring.' : `${name} ${m.opp.plural ? 'are' : 'is'} out of shooters and ${m.opp.plural ? 'pick' : 'picks'} one back up out of the ring.`, e.by);
+    else if (r) UI.banner(`You put ${r.p} more in the ring, ${name} ${r.o}. ${go}`, e.by);
+    else UI.banner(go + (sticky || stretchy ? dot + sticky + stretchy : ''), e.by);
+  },
   over(e, m) {
-    if (e.winner === 'p') { Sound.win(); FX.confetti(0, 0, 160, 300); FX.fireworks(6); UI.callout(WORD + '!', 'win'); buzz(60); }
-    else { Sound.lose(); UI.callout(m.opp.name.toUpperCase() + ' WINS', 'lose'); }
+    UI.paintRounds(m, m.rounds.length);
+    if (e.winner === 'p') { Sound.win(); FX.confetti(0, 0, 160, 300); FX.fireworks(6); UI.callout(e.reason === 'all marbles' ? 'CLEANED OUT!' : 'YOU WIN!', 'win'); buzz(60); }
+    else { Sound.lose(); UI.callout(m.opp.name.toUpperCase() + (m.opp.plural ? ' WIN' : ' WINS'), 'lose'); }
   },
 
   // ---------- powers ----------
@@ -3644,7 +3673,9 @@ const Aim = {
   fire(a) {
     this.drag = null; this.dirty = true;
     if (!a || !this.ready() || !this.inst()) return;
-    this.m.flick({ slot: this.sel, px: Math.cos(this.angle), py: Math.sin(this.angle), ...a, s: this.s, t: this.t });
+    const f = { slot: this.sel, px: r5(Math.cos(this.angle)), py: r5(Math.sin(this.angle)), ux: r5(a.ux), uy: r5(a.uy), power: r5(a.power), s: r5(this.s), t: r5(this.t) };
+    if (!this.m.now) Moves.shot(f, this.m); // not the tutorial's
+    this.m.flick(f);
     this.s = 0; this.t = 0; this.spinDrag = null;
   },
   cancel() { this.drag = null; this.dirty = true; Sound.click(); if (this.m.did) this.m.did('cancel'); }, // did: the tutorial wants to know
@@ -4482,6 +4513,13 @@ function pouchHTML(m) { // everything you still have to shoot
   return `<h3>Your pouch</h3>${list('In your hand', you.hand.filter(Boolean).map((i) => cell(i)))}${list('Next up, in any order', you.bag.slice().sort(dear).map((i) => cell(i, i.home === 'p' ? '' : 'taken')))}${list(`Resting: ${TUNE.rest} turns after a shot`, you.rest.map((q) => cell(q.inst, `back in ${restLeft(you, q)}`, 'rest')))}<button class="btn go" id="mOk">Close</button>`;
 }
 
+function boardHTML(r, name) { // how each round went. Extra rounds share one column at the end
+  const sum = (side) => r.rounds.slice(ROUNDS).reduce((n, q) => n + q[side], 0), more = r.rounds.length > ROUNDS;
+  const row = (side, who) => `<tr class="${side}"><th scope="row">${who}</th>${WORD.split('').map((_, i) => { const q = r.rounds[i]; return `<td>${q ? q[side] : ''}</td>`; }).join('')}${more ? `<td>${sum(side)}</td>` : ''}<td class="sum">${r.score[side]}</td></tr>`;
+  const head = WORD.split('').map((c, i) => { const q = r.rounds[i]; return `<th scope="col" class="${q ? (q.p > q.o ? 'p' : q.o > q.p ? 'o' : 'e') : ''}">${c}</th>`; }).join('');
+  return `<table class="rounds"><thead><tr><td></td>${head}${more ? '<th scope="col" class="e">+</th>' : ''}<td></td></tr></thead><tbody>${row('p', 'You')}${row('o', name)}</tbody></table>`;
+}
+
 // ---- HUD during a match ----
 const UI = {
   bannerT: 0,
@@ -4502,47 +4540,46 @@ const UI = {
     clearTimeout(this.callT);
     this.callT = setTimeout(() => { el.className = ''; }, 1200);
   },
-  // One shared GUMBALL. shownV trails the real score so each letter lights (or drops) as its spark lands.
-  shownV: 0, targetV: 0, wordT: 0,
+  // The scoreboard: both totals, and GUMBALL lighting up one letter a round, in the colour of whoever scored more in it.
+  // shown trails the real score, so it ticks up as each point's spark lands.
+  shown: { p: 0, o: 0 }, scoreT: 0,
   resetWords(m) {
     $('#word').innerHTML = WORD.split('').map((c) => `<i>${c}</i>`).join('');
     for (const id of ['#youCnt', '#oppCnt']) { const el = $(id); delete el.dataset.n; el.classList.remove('up', 'down', 'low'); }
-    this.shownV = this.targetV = m.v;
-    this.paintWord();
+    this.shown = { ...m.score }; this.scoreT = 0;
+    this.paintScore(''); this.paintRounds(m, 0);
   },
-  paintWord(popAt = -1, dropAt = -1) {
-    const v = this.shownV, n = Math.min(WIN_PTS, Math.abs(v)), side = v > 0 ? 'p' : 'o';
+  paintScore(side) { // side: whose number just went up
+    for (const [id, k] of [['#ptsP', 'p'], ['#ptsO', 'o']]) {
+      const el = $(id); el.textContent = this.shown[k];
+      if (k === side) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    }
+  },
+  paintRounds(m, done, pop = false) { // done: how many rounds are over
     $$('#word i').forEach((el, i) => {
-      el.className = i < n ? 'on ' + side : '';
-      if (i === popAt) { void el.offsetWidth; el.classList.add('pop'); }
-      if (i === dropAt) { void el.offsetWidth; el.classList.add('drop'); }
+      const r = m.rounds[i];
+      el.className = i < done && r ? 'on ' + (r.p > r.o ? 'p' : r.o > r.p ? 'o' : 'e') : i === done && m.phase !== 'over' ? 'now' : '';
+      if (pop && i === done - 1) { void el.offsetWidth; el.classList.add('pop'); }
     });
+    $('#word').setAttribute('aria-label', `Round ${Math.min(m.round, ROUNDS)} of ${ROUNDS}`);
+    $('#extra').textContent = m.phase === 'over' || m.now ? '' : m.round > ROUNDS ? 'Extra round' : m.round === ROUNDS ? 'Last round' : ''; // m.now: the tutorial
   },
-  tick() {
-    const now = performance.now();
-    if (now < this.wordT) return;
-    const cur = this.shownV, tgt = clamp(this.targetV, -WIN_PTS, WIN_PTS);
-    if (cur === tgt) return;
-    const next = cur + Math.sign(tgt - cur);
-    this.shownV = next;
-    if (Math.abs(next) > Math.abs(cur)) this.paintWord(Math.abs(next) - 1, -1); // a letter lights for whoever leads
-    else this.paintWord(-1, Math.abs(cur) - 1); // a letter is taken back
-    this.wordT = now + 110;
+  tick(m) {
+    const now = performance.now(), s = this.shown;
+    if (s.p === m.score.p && s.o === m.score.o) { this.scoreT = 0; return; }
+    if (s.p > m.score.p || s.o > m.score.o) { this.shown = { ...m.score }; this.scoreT = 0; return this.paintScore(''); } // the tutorial has set out its next step
+    if (!this.scoreT) this.scoreT = now + 480; // the sparks take a moment to get there
+    if (now < this.scoreT) return;
+    const side = s.p !== m.score.p ? 'p' : 'o', far = m.score[side] - s[side];
+    s[side] += far > 12 ? 3 : Math.sign(far); this.scoreT = now + 90;
+    this.paintScore(side);
   },
-  letterPos(i) {
-    const el = $$('#word i')[clamp(i, 0, WIN_PTS - 1)];
-    if (!el) return null;
-    const r = el.getBoundingClientRect(), a = $('#app').getBoundingClientRect();
+  scorePos(side) {
+    const r = $(side === 'p' ? '#ptsP' : '#ptsO').getBoundingClientRect(), a = $('#app').getBoundingClientRect();
     return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
   },
   countPos(side) {
     const el = $(side === 'p' ? '#youCnt' : '#oppCnt');
-    if (!el) return null;
-    const r = el.getBoundingClientRect(), a = $('#app').getBoundingClientRect();
-    return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
-  },
-  labelPos(side) {
-    const el = side === 'p' ? $('#youLbl') : $('#oppFace');
     if (!el) return null;
     const r = el.getBoundingClientRect(), a = $('#app').getBoundingClientRect();
     return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
@@ -4563,7 +4600,6 @@ const UI = {
   },
   hud(m) {
     if (!m) return;
-    if (this.targetV !== m.v) { this.targetV = m.v; this.wordT = Math.max(this.wordT, performance.now() + 480); }
     const yc = m.holdings('p').length, oc = m.holdings('o').length, you = m.p;
     this.count($('#youCnt'), yc, 'You have ' + yc + ' marbles');
     this.count($('#oppCnt'), oc, m.opp.name + ' has ' + oc + ' marbles');
@@ -4584,15 +4620,14 @@ const UI = {
     const hand = $('#hand');
     if (hand.dataset.k !== slots) { hand.innerHTML = slots; hand.dataset.k = slots; }
     $('#hudBottom').classList.toggle('waiting', !myTurn);
-    $('#twice').textContent = m.lastRack() && TUNE.last_rack > 1 ? `Points ×${TUNE.last_rack}` : '';
     const info = $('#info');
     if (inst) {
-      const t = MARBLES[inst.type];
-      const k = [inst.type, inst.ed, inst.sz, you.bag.length, you.rest.length, myTurn, inst.home].join('|');
+      const t = MARBLES[inst.type], late = m.round >= ROUNDS && !!ABILITIES[inst.type] && !!ABILITIES[inst.type].wake; // it does its thing on your next turn, and there isn't one
+      const k = [inst.type, inst.ed, inst.sz, you.bag.length, you.rest.length, myTurn, inst.home, late].join('|');
       if (info.dataset.k !== k) {
         info.dataset.k = k;
         const took = inst.home === 'p' ? '' : `<span class="tk">${Free.on ? `Taken from ${esc(m.opp.name)}.` : inst.yours ? 'Win to get it back.' : 'Win to keep it.'}</span> `;
-        info.innerHTML = `<b style="color:${RARITY[t.rarity].color}">${t.name}</b>${sizeBadge(inst)}${inst.ed ? ' ' + edBadge(inst.ed) : ''}<button class="bagct">${you.bag.length} in pouch${you.rest.length ? `, ${you.rest.length} resting` : ''}</button><span class="d">${took}${t.desc}</span>`;
+        info.innerHTML = `<b style="color:${RARITY[t.rarity].color}">${t.name}</b>${sizeBadge(inst)}${inst.ed ? ' ' + edBadge(inst.ed) : ''}<button class="bagct">${you.bag.length} in pouch${you.rest.length ? `, ${you.rest.length} resting` : ''}</button><span class="d">${late ? '<span class="tk">It does its thing on your next turn, and there isn’t one.</span> Better shoot something else.' : took + t.desc}</span>`;
       }
     } else { info.dataset.k = ''; info.innerHTML = m.did ? '' : '<span class="d">No shooters left in your hand.</span>'; }
     const d = Aim.drag, pulling = myTurn && !!d && d.live;
@@ -4678,7 +4713,7 @@ const Coach = {
   },
   fit() { // tall enough for the longest step, so the ring stays the same size throughout
     const el = $('#coach'), at = this.m.at; el.style.minHeight = ''; let most = 0;
-    for (const S of LESSONS) for (const words of [this.say(S), this.its(S, 'straight') || '', ...Object.values(DATA.tutorial.hints)]) { el.innerHTML = this.html(S, at, this.its(S, 'title'), words); most = Math.max(most, el.offsetHeight); }
+    for (const S of LESSONS) for (const words of [this.say(S), S.wait || '', this.its(S, 'straight') || '', ...Object.values(DATA.tutorial.hints)]) { el.innerHTML = this.html(S, at, this.its(S, 'title'), words); most = Math.max(most, el.offsetHeight); }
     el.style.minHeight = most + 'px'; this.paint();
   },
   stop() { this.m = null; this.fake = null; this.hand(null); $('#coach').innerHTML = ''; this.button(''); },
@@ -4697,10 +4732,10 @@ const Coach = {
   },
   paint() {
     const m = this.m, S = m.now, good = m.phase === 'good';
-    $('#coach').innerHTML = good ? this.html(S, m.at + 1, S.good, '', 'good') : m.why ? this.html(S, m.at, this.its(S, 'title'), this.its(S, m.why) || m.hint, 'try') : this.html(S, m.at, this.its(S, 'title'), this.say(S));
+    $('#coach').innerHTML = good ? this.html(S, m.at + 1, S.good, '', 'good') : m.why ? this.html(S, m.at, this.its(S, 'title'), this.its(S, m.why) || m.hint, 'try') : this.html(S, m.at, this.its(S, 'title'), m.turn === 'o' ? S.wait : this.say(S));
     this.button(good ? (m.at + 1 < LESSONS.length ? 'Next' : 'Finish') : m.phase === 'again' ? 'Try again' : '');
     $('#coach .skip').onclick = () => { Sound.click(); Tip.hide(); m.next(); };
-    for (const k of ['spin', 'power', 'tap']) document.body.classList.toggle('teach-' + k, S.key === k);
+    for (const k of ['spin', 'power', 'tap', 'round']) document.body.classList.toggle('teach-' + k, S.key === k);
   },
   touched(mouse) { // you've got it from here: the hand comes back if you stop for a while
     this.t = 0; this.rest = 2.6; this.show(null);
@@ -4820,7 +4855,7 @@ const Screens = {
         ${has ? '<button class="btn tiny ghost again" data-a="new">Start over</button>' : ''}
       </div>
       <p class="cloud-note" id="cloudNote">${Cloud.state === 'checking' ? 'Checking for a saved game…' : ''}</p>
-      <div class="foot"><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button></div>
+      <div class="foot"><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button>${Moves.button()}</div>
     </div>`;
   },
   bind_title(el) {
@@ -4837,6 +4872,7 @@ const Screens = {
       } else if (act === 'help') showHelp();
       else if (act === 'lesson') App.startLesson('title');
       else if (act === 'free') Free.open('title');
+      else if (act === 'moves') Moves.ask();
       else if (act === 'sound') { Sound.on = !Sound.on; G.sound = Sound.on; App.save(); this.refresh(); }
     };
   },
@@ -4869,14 +4905,14 @@ const Screens = {
           <p class="osty">${icon(st.icon)}<span><b>${st.name}.</b> ${st.plays}</span></p>
         </div>
       </section>
-      <p class="warn"><b>Playing for keeps.</b> ${name} ${verb('has', 'have')} ${opp.marbles.length} marbles in their pouch, and so do you. ${TUNE.start_each} from each start in the ring.</p>
+      <p class="warn"><b>Playing for keeps.</b> ${name} ${verb('has', 'have')} ${opp.marbles.length} marbles in their pouch, and so do you. ${ROUNDS} rounds, and the most points wins.</p>
       <h3 class="h">${possessive(name)} pouch${yours ? ` <small class="was">${yours === 1 ? 'one used to be yours' : yours + ' used to be yours'}</small>` : ''}</h3>
       <ul class="their">${theirs}</ul>
       <ol class="ladder">${ladder}</ol>
       ${G.decks.length > 1 ? `<h3 class="h">Your pouch</h3>${deckTabs(false)}` : ''}
       ${nudge}${play}
       <div class="row"><button class="btn" data-a="shop">${icon('bag')}Shop</button><button class="btn" data-a="deck">${icon('pouch')}My pouches</button></div>
-      <div class="foot"><button class="btn tiny ghost" data-a="free">Free play</button><button class="btn tiny ghost" data-a="lesson">Tutorial</button><button class="btn tiny ghost" data-a="help">How to play</button><button class="btn tiny ghost" data-a="diff">Level: ${DATA.difficulty[G.diff].name}</button><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button></div>`;
+      <div class="foot"><button class="btn tiny ghost" data-a="free">Free play</button><button class="btn tiny ghost" data-a="lesson">Tutorial</button><button class="btn tiny ghost" data-a="help">How to play</button><button class="btn tiny ghost" data-a="diff">Level: ${DATA.difficulty[G.diff].name}</button><button class="btn tiny ghost" data-a="sound">${Sound.on ? 'Sound on' : 'Sound off'}</button>${Moves.button()}</div>`;
   },
   bind_hub(el) {
     const on = $('.tab.on', el); if (on) $('.tabs', el).scrollLeft = on.offsetLeft - 60;
@@ -4888,6 +4924,7 @@ const Screens = {
       if (act === 'play') App.startMatch();
       else if (act === 'lesson') App.startLesson('hub');
       else if (act === 'free') Free.open('hub');
+      else if (act === 'moves') Moves.ask();
       else if (act === 'swap') { const d = App.deck(), was = d.uids.slice(), up = App.upgrades(), out = App.swapIn(up); Sound.clack(0.6); App.save(); this.refresh(true); toast(up.length === 1 && out.length ? `${MARBLES[up[0].type].name} in, ${MARBLES[out[0].type].name} out` : `${plural(up.length, 'marble')} moved in`, () => { d.uids = was; App.save(); if (App.screen === 'hub') this.refresh(true); }); }
       else if (act === 'pass') { G.passed = G.passed.concat(App.upgrades().map((i) => i.uid)); App.save(); this.refresh(true); toast('You can swap them in My pouches any time'); }
       else if (act === 'diff') { const d = Object.keys(DATA.difficulty); G.diff = d[(d.indexOf(G.diff) + 1) % d.length]; App.save(); this.refresh(true); }
@@ -4979,23 +5016,22 @@ const Screens = {
         return `<button class="spoil${sell ? ' selling' : ''}" data-i="${i}"><span class="tw">${mbHTML(inst, 44)}</span><span class="nm">${MARBLES[inst.type].name}${sizeBadge(inst)}${inst.ed ? ' ' + edBadge(inst.ed) : ''}</span><span class="tag">${sell ? `Sell ${icon('star')}${sellValue(inst)}` : r.again[i] ? 'Yours again' : 'Keep'}</span></button>`;
       }).join('');
       const sold = r.kept.reduce((s, inst, i) => s + (App.spoilSell[i] ? sellValue(inst) : 0), 0);
-      const why = r.reason === 'out of marbles' ? `<p class="champ">${name} ran out of marbles!</p>` : r.reason === 'ring empty' ? '<p class="champ">The ring ran dry with you ahead.</p>' : '';
+      const why = r.reason === 'all marbles' ? `<p class="champ">You took every last marble!</p>` : '';
       const back = r.lost.length ? `<p class="muted">You also got back ${r.lost.length === 1 ? 'the marble' : `the ${r.lost.length} marbles`} ${name} took from you.</p>` : '';
       const champ = why + (App.championNow ? `<p class="champ">You beat the Marble King. The circuit starts over with tougher rematches.</p>` : '');
-      return `<div class="res win"><div class="portrait sm">${portraitSVG(opp.face)}</div><h2>You beat ${name}!</h2>${champ}
-        <ul class="facts"><li><b>+${r.points}</b><span>points held</span></li><li><b>+${opp.reward}</b><span>win bonus</span></li><li><b>+${sold}</b><span>sold</span></li></ul>
-        <h3 class="h">Your spoils <small>${plural(r.claimed.length, 'marble')} · tap to keep or sell</small></h3>
-        ${r.claimed.length ? `<div class="spoils">${items}</div>` : `<p class="muted">You didn’t take any of ${name}’s marbles this time.</p>`}${back}
-        <div class="row"><button class="btn" data-a="sellplain">Sell the plain ones</button><button class="btn" data-a="keepall">Keep all</button></div>
+      return `<div class="res win"><div class="portrait sm">${portraitSVG(opp.face)}</div><h2>You beat ${name}!</h2>${champ}${boardHTML(r, esc(opp.short))}
+        <ul class="facts"><li><b>+${r.score.p}</b><span>points scored</span></li><li><b>+${opp.reward}</b><span>win bonus</span></li><li><b>+${sold}</b><span>sold</span></li></ul>
+        ${r.claimed.length ? `<h3 class="h">Your spoils <small>${plural(r.claimed.length, 'marble')} · tap to keep or sell</small></h3><div class="spoils">${items}</div>` : `<p class="muted">You didn’t take any of ${possessive(name)} marbles this time.</p>`}${back}
+        ${r.claimed.length ? '<div class="row"><button class="btn" data-a="sellplain">Sell the plain ones</button><button class="btn" data-a="keepall">Keep all</button></div>' : ''}
         <button class="btn go big" data-a="collect">${sold ? `Sell ${Object.values(App.spoilSell).filter(Boolean).length} and continue` : 'Continue'}</button></div>`;
     }
     const lost = r.lost.map((inst) => `<div class="spoil lost"><span class="tw">${mbHTML(inst, 44)}</span><span class="nm">${MARBLES[inst.type].name}</span></div>`).join('');
-    const short = App.shortBy(), out = r.pay - r.points, pay = [r.points ? `${plural(r.points, 'point')} you were holding` : '', out > 0 ? `${r.points ? out : plural(out, 'point')} for the ${plural(r.claimed.length, 'marble')} you knocked out` : ''].filter(Boolean);
+    const short = App.shortBy(), by = r.score.o - r.score.p;
     const refill = r.movedUp.length ? `<p class="muted">${r.movedUp.length > 4 ? `${r.movedUp.length} of your spares take their places in your pouch.` : `Your ${listOf(r.movedUp.map((i) => esc(fullName(i))))} ${r.movedUp.length === 1 ? 'takes its place' : 'take their places'} in your pouch.`}</p>` : '';
     return `<div class="res lose"><div class="portrait sm">${portraitSVG(opp.face)}</div><h2>${name} ${verb('wins', 'win')}</h2>
-      <p>${r.reason === 'out of marbles' ? 'You ran out of marbles.' : r.reason === 'forfeit' ? 'You forfeited.' : r.reason === 'ring empty' ? 'The ring ran dry with them ahead.' : `They spelled ${WORD} first.`}</p>
+      <p>${r.reason === 'all marbles' ? 'They took every last marble you had.' : r.reason === 'forfeit' ? 'You forfeited.' : `You were ${plural(by, 'point')} short.`}</p>${r.reason === 'forfeit' ? '' : boardHTML(r, esc(opp.short))}
       ${r.lost.length ? `<h3 class="h">${name} ${verb('keeps', 'keep')} ${r.lost.length} of your marbles</h3><div class="spoils">${lost}</div><p class="muted">Watch for them in ${possessive(name)} pouch next time. Win and you can take them back.</p>${refill}` : '<p class="muted">They didn’t take any of your marbles.</p>'}
-      ${pay.length ? `<p class="champ">+${pay.join(', and ')}.</p>` : ''}
+      ${r.pay ? `<p class="champ">+${plural(r.pay, 'point')} for the ones you scored.</p>` : ''}
       ${short && !App.broke() ? `<p class="champ">Buy ${plural(short, 'more marble', 'more marbles')} to play again.</p>` : ''}
       <button class="btn go big" data-a="collect">Continue</button></div>`;
   },
@@ -5015,10 +5051,10 @@ const Screens = {
     return `<div class="res lose over"><h1 class="logo">You lost your marbles!</h1>
       <p>You have ${plural(n, 'marble')} and ${plural(G.points, 'point')}. That’s not enough to fill a pouch of ${TUNE.deck}, so it’s back to the start.</p>
       <ul class="facts"><li><b>${G.wins}</b><span>wins</span></li><li><b>${G.best}</b><span>opponents beaten</span></li><li><b>${G.losses}</b><span>losses</span></li></ul>
-      <button class="btn go big" data-a="new">Start over</button></div>`;
+      <button class="btn go big" data-a="new">Start over</button>${Moves.button('btn sub')}</div>`;
   },
   bind_gameover(el) {
-    el.onclick = (e) => { if (e.target.closest('[data-a="new"]')) { Sound.click(); App.newGame(); this.show('hub'); } };
+    el.onclick = (e) => { if (e.target.closest('[data-a="moves"]')) { Sound.click(); Moves.ask(); } else if (e.target.closest('[data-a="new"]')) { Sound.click(); App.newGame(); this.show('hub'); } };
   },
 };
 
@@ -5029,17 +5065,18 @@ function showHelp() {
       <li><b>Pick a shooter</b> from your hand at the bottom. Slide it along the painted ring to choose where you shoot from.</li>
       <li><b>Pull back</b> (grab the shooter and pull it away from the ring, or pull from anywhere on the street) and let go to flick it. Pull farther for more power.</li>
       <li><b>Changed your mind?</b> Slide your finger onto the Cancel button that pops up and let go there, or tap it with another finger. Going back to where you started works too.</li>
-      <li><b>Turns switch after every shot.</b> Each marble you knock out is worth a point, more with Foil, Holographic or Polychrome shooters. It joins your pouch for the rest of the match, whoever it belonged to.</li>
-      <li><b>There’s one ${WORD} and you’re fighting over it.</b> Every point you score lights a letter. Your opponent’s points take your letters back first, then start spelling it for them. Whoever lights all 7 letters wins.</li>
+      <li><b>A match is ${ROUNDS} rounds</b>, one for each letter of ${WORD}. In every round you shoot once, then your opponent does. Whoever has the most points after the last round wins. If it’s tied, you play on until it isn’t.</li>
+      <li><b>Each marble you knock out is a point</b>, more with Foil, Holographic or Polychrome shooters. It joins your pouch for the rest of the match, whoever it belonged to.</li>
+      <li><b>Or take every marble they have</b> and you win on the spot. Run out yourself and you lose.</li>
       <li><b>${mark('p')}Solid outline: yours. ${mark('o')}Dashed: theirs.</b> Tap any marble in the ring to see whose it is and what it does.</li>
       <li><b>You both play with a pouch of ${TUNE.deck}.</b> Every match starts with ${TUNE.start_each} marbles from each pouch in the ring, and you shoot with the rest. Buy and keep as many marbles as you like, and fill up to ${MOST_DECKS} pouches in My pouches. Your hand of ${TUNE.hand} is drawn from the one you play with.</li>
       <li><b>A marble you’ve shot has to rest.</b> It sits out your next ${TUNE.rest} turns before it can come back to your hand.</li>
       <li><b>Careful:</b> a shooter that stops inside the ring is up for grabs. If your opponent knocks it out, they take it. Some marbles are made for it, though: they score, catch things or hatch while they sit there.</li>
-      <li><b>You play for keeps.</b> Win and you keep every marble of theirs you took. Lose and they keep the ones they took from you, and may use them against you next time (a blue dot marks those). You do get ${TUNE.loss_pay} points for each marble you knocked out, so you can buy some back. Take all of your opponent’s marbles and you win on the spot; run out yourself and you lose.</li>
+      <li><b>You play for keeps.</b> Win and you keep every marble of theirs you took. Lose and they keep the ones they took from you, and may use them against you next time (a blue dot marks those). The points you scored are yours to spend either way, and a win pays a bonus on top.</li>
       <li><b>Down to fewer than ${TUNE.deck} marbles?</b> Buy more. If you can’t afford enough, you start over.</li>
       <li><b>Size matters.</b> Huge marbles hit like trucks but flick slower; tiny ones zip but bounce off.</li>
       <li><b>Add spin.</b> While you pull back, put a second finger down and slide it left or right to bend the shot that way (with a mouse, press the arrow keys). Or drag the red dot on the white ball next to your hand first. Up and down work too. Top spin follows through after the first hit; back spin draws back. Double-tap the ball to clear it.</li>
-      <li><b>When the ring runs low</b>, you both put marbles from your pouches back in, up to ${TUNE.max_reracks} times a match. After the last re-rack ${TUNE.last_rack > 1 ? `every point counts ${TUNE.last_rack === 2 ? 'double' : TUNE.last_rack + ' times'} and ` : ''}shooters always come home. Clear the ring and whoever’s ahead on ${WORD} wins. Knock out one of your own and it comes back to you.</li>
+      <li><b>When the ring runs low</b>, you both top it back up to ${TUNE.ring_full} from your pouches. Knock out one of your own and it comes back to you.</li>
       <li><b>Opponents follow the same rules as you.</b> Each has their own way of playing, shown on the main screen.</li>
       <li><b>Free play</b> lets you take on any of them with any marbles, from the title or the main screen. Nothing is won or lost.</li>
     </ol>
@@ -5216,9 +5253,10 @@ const Free = {
     const S = this.S, opp = App.lastOpp = opponentFor(S.foe, S.diff), copy = (i) => mkInst(i.type, i.ed, i.sz);
     opp.marbles = this.theirs.map(copy); this.on = true;
     App.clearStage(opp);
-    requestAnimationFrame(() => { fitInsets(); const m = App.match = new Match({ seed: newSeed(), marbles: S.deck.map(copy), opp }); Aim.start(m); UI.resetWords(m); UI.hud(m); });
+    requestAnimationFrame(() => { fitInsets(); const m = App.match = new Match({ seed: newSeed(), marbles: S.deck.map(copy), opp }); Aim.start(m); Moves.start(m, true); UI.resetWords(m); UI.hud(m); });
   },
   leave(to, r) { // back to the menus, whether it's finished or not
+    Moves.end(r);
     this.on = false; App.match = null; Aim.drag = null; Tip.hide(); UI.hideBanner(); FX.cinematic = false; FX.calm(); Street.reset();
     this.deal(); App.startDemo(); Screens.show(to, r);
   },
@@ -5326,9 +5364,9 @@ Object.assign(Screens, {
   // ---------- after a free match ----------
   freeover(r) {
     const opp = App.lastOpp, name = esc(opp.name), won = r.winner === 'p', verb = (one, many) => (opp.plural ? many : one);
-    const why = r.reason === 'out of marbles' ? (won ? `${name} ran out of marbles.` : 'You ran out of marbles.') : r.reason === 'ring empty' ? `The ring ran dry with ${won ? 'you' : 'them'} ahead.` : `${won ? 'You' : 'They'} spelled ${WORD} first.`;
+    const why = r.reason === 'all marbles' ? `${won ? 'You' : 'They'} took every last marble.` : `By ${plural(Math.abs(r.score.p - r.score.o), 'point')}.`;
     return `<div class="res ${won ? 'win' : 'lose'}"><div class="portrait sm">${portraitSVG(opp.face)}</div><h2>${won ? `You beat ${name}!` : `${name} ${verb('wins', 'win')}`}</h2>
-      <p>${why}</p>
+      <p>${why}</p>${boardHTML(r, esc(opp.short))}
       <ul class="facts"><li><b>${r.claimed.length}</b><span>${r.claimed.length === 1 ? 'marble' : 'marbles'} you took</span></li><li><b>${r.lost.length}</b><span>${r.lost.length === 1 ? 'marble' : 'marbles'} they took</span></li><li><b>${r.shots}</b><span>${r.shots === 1 ? 'shot' : 'shots'} you had</span></li></ul>
       <p class="muted">It was only free play, so everyone gets their marbles back.</p>
       <button class="btn go big" data-a="again">Play again</button>
@@ -5343,6 +5381,80 @@ Object.assign(Screens, {
   },
 });
 
+// ===== Moves: every match is written down so it can be played back exactly, and sent to whoever tunes the game =====
+// A match is its dice (seed), the two pouches and your shots. The rules work out the rest, so that is all there is to keep.
+// Nobody else gets it until someone presses a button in Moves.ask(). In the Claude app it's also kept next to the saved game, where only that person can read it (Cloud.moves).
+const MOVES_KEY = 'keepsies-moves', HALF_KEY = 'keepsies-moves-now', MOST_MOVES = 300; // now: the match being played, in case the page closes on it
+const r5 = (v) => Math.round(v * 1e5) / 1e5; // shots are rounded before they're played, so what's written down is what really happened
+const marbleText = (list) => list.map((i) => `${i.type}:${i.ed || '-'}:${i.sz || '-'}${i.yours ? ':y' : ''}`).join(' ');
+const Moves = {
+  log: null, now: null, since: 0, turn: 0,
+  load() {
+    const s = Store.get(MOVES_KEY) || {}, tag = typeof s.tag === 'string' ? s.tag : Math.random().toString(36).slice(2, 6);
+    this.log = { tag, game: s.game | 0 || 1, next: s.next | 0, name: typeof s.name === 'string' ? s.name : '', list: Array.isArray(s.list) ? s.list : [] }; // game: which new game this is, since people pass a phone around
+    const half = Store.get(HALF_KEY); if (half && Array.isArray(half.shots) && half.shots.length) this.keep({ ...half, won: null, why: 'left' });
+    Store.set(HALF_KEY, null);
+  },
+  newGame() { if (this.log.list.some((q) => q.game === this.log.game)) this.log.game++; this.save(); },
+  save() { Store.set(MOVES_KEY, this.log); },
+  start(m, free) {
+    this.turn = -1;
+    this.now = { n: this.log.next, game: this.log.game, at: Math.round(Date.now() / 1000), rules: DATA.version, foe: m.opp.tier, level: m.opp.level, ...(free ? { free: true } : {}), seed: m.seed, you: marbleText(m.given.p), them: marbleText(m.given.o), pull: Math.round(Aim.reach()), shots: [] };
+  },
+  tick(m) { if (m.phase === 'aim' && this.turn !== m.shots) { this.turn = m.shots; this.since = performance.now(); } }, // your turn has just come up
+  shot(f, m) { // slot, where from, which way, how hard, spin, how many seconds it took to line up, the score before it, and which marble it was
+    if (!this.now) return;
+    this.now.shots.push([f.slot, f.px, f.py, f.ux, f.uy, f.power, f.s, f.t, Math.round((performance.now() - this.since) / 100) / 10, m.score.p, m.score.o, marbleText([m.p.hand[f.slot]])]);
+    if (Coach.mouse) this.now.mouse = true;
+    Store.set(HALF_KEY, this.now);
+  },
+  end(r) { // r: the result, or nothing if they left a free match
+    const q = this.now; this.now = null; Store.set(HALF_KEY, null);
+    if (!q || !q.shots.length) return;
+    this.keep(r ? { ...q, won: r.winner === 'p', why: r.reason, score: [r.score.p, r.score.o], rounds: r.rounds.map((k) => [k.p, k.o]), took: r.claimed.length, lost: r.lost.length } : { ...q, won: null, why: 'left' });
+  },
+  keep(q) {
+    this.log.list.push(q); this.log.next = q.n + 1;
+    if (this.log.list.length > MOST_MOVES) this.log.list.splice(0, this.log.list.length - MOST_MOVES);
+    this.save(); Cloud.moves();
+  },
+
+  // ---------- sending them ----------
+  any() { return this.log.list.length > 0; },
+  file() { return JSON.stringify({ game: 'keepsies', format: 1, name: this.log.name, from: this.log.tag, sent: new Date().toLocaleDateString('en-CA'), screen: [innerWidth, innerHeight], matches: this.log.list }); },
+  fileName() { const who = this.log.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''); return `keepsies-moves${who ? '-' + who : ''}.txt`; }, // .txt: phones won't share a .json
+  asFile() { return new File([this.file()], this.fileName(), { type: 'text/plain' }); },
+  canShare() { try { return !!navigator.canShare && navigator.canShare({ files: [this.asFile()] }); } catch (e) { return false; } },
+  button(cls = 'btn tiny ghost') { return this.any() ? `<button class="${cls}" data-a="moves">Send matches</button>` : ''; },
+  ask() {
+    const n = this.log.list.length, share = this.canShare();
+    Modal.open(`<h3>Send your matches</h3>
+      <p>The game has written down your ${n === 1 ? 'match' : `last ${n} matches`}: the marbles, every shot, when you played and who won. Send ${n === 1 ? 'it' : 'them'} to Scott to help him set how hard each opponent should be.</p>
+      <label class="fld">Who played? (optional)<input id="mvName" maxlength="24" autocomplete="off" value="${esc(this.log.name)}"></label>
+      <p class="muted" id="mvSay" role="status">Nobody sees ${n === 1 ? 'it' : 'them'} until you send ${n === 1 ? 'it' : 'them'}. Unless you put a name, nothing in there says who you are.</p>
+      ${share ? `<button class="btn go" id="mvSend">Send</button>` : ''}
+      <div class="row trio"><button class="btn${share ? '' : ' go'}" id="mvFile">Save as a file</button><button class="btn" id="mvCopy">Copy</button><button class="btn ghost" id="mNo">Close</button></div>`, (el) => {
+      const say = (t) => { const q = $('#mvSay', el); if (q) q.textContent = t; }, named = () => { this.log.name = $('#mvName', el).value.trim(); this.save(); };
+      $('#mvName', el).onchange = named;
+      $('#mNo', el).onclick = () => { named(); Sound.click(); Modal.close(); };
+      if (share) $('#mvSend', el).onclick = async () => { named(); Sound.click(); try { await navigator.share({ files: [this.asFile()], title: 'Keepsies matches' }); say('Thank you!'); } catch (e) { if (e.name !== 'AbortError') say('That didn’t work here. Save it as a file and send that instead.'); } };
+      $('#mvFile', el).onclick = async () => { named(); Sound.click(); say({ saved: `Saved as ${this.fileName()}. Now send that file to Scott.`, declined: 'Not saved.' }[await this.download()] || 'This app can’t save files. Copy it instead.'); };
+      $('#mvCopy', el).onclick = async () => { named(); Sound.click(); say((await this.copy()) ? 'Copied. Paste it into a message to Scott.' : 'Copying isn’t allowed here. Save it as a file instead.'); };
+      $('#mvName', el).blur(); // don't pop the keyboard up over what this says
+    });
+  },
+  async download() {
+    try {
+      if (window.claude && typeof window.claude.use === 'function') { const d = await window.claude.use('downloads'); if (!d) return 'no'; await d.save({ filename: this.fileName(), data: this.file() }); return 'saved'; }
+      const a = document.createElement('a'), url = URL.createObjectURL(this.asFile()); a.href = url; a.download = this.fileName(); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 20000); return 'saved';
+    } catch (e) { return e && e.code === 'declined' ? 'declined' : 'no'; }
+  },
+  async copy() {
+    try { await navigator.clipboard.writeText(this.file()); return true; } catch (e) { /* try the old way */ }
+    const t = document.createElement('textarea'); t.value = this.file(); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* no */ } t.remove(); return ok;
+  },
+};
+
 // ===== Game state, saving, main loop, input, boot =====
 const SAVE_KEY = 'keepsies.save.v1';
 let G = null;
@@ -5350,7 +5462,7 @@ let G = null;
 const OLD_CHARM_PRICES = { laser: 6, rabbit: 8, pouch: 10, thumb: 6, chain: 12, headstart: 9, chalk: 9, padlock: 9, pickpocket: 10, dice: 8, coupon: 8, pawn: 6, second: 9, hothand: 9 }; // charms were removed; old saves get these back
 const OLD_STARTERS = 10; // games used to start with only the first ten; old saves get the others when they load
 function freshState() {
-  const s = { v: 7, points: 5, coll: [], decks: [], at: 0, rivals: {}, tier: 0, diff: 'normal', best: 0, wins: 0, losses: 0, uid: 1, shop: null, sound: true, champion: false, passed: [], savedAt: 0, started: false };
+  const s = { v: 8, points: 5, coll: [], decks: [], at: 0, rivals: {}, tier: 0, diff: 'normal', best: 0, wins: 0, losses: 0, uid: 1, shop: null, sound: true, champion: false, passed: [], savedAt: 0, started: false };
   for (const [t, sz] of DATA.starter) s.coll.push({ ...mkInst(t, null, sz), uid: s.uid++ });
   // coll = everything you own, decks = your saved decks (the uids of up to 15 marbles each), at = the one you play with, rivals = what each opponent owns, passed = spares you chose to leave out when the main screen offered to put them in
   s.decks = [{ name: 'Pouch 1', uids: s.coll.slice(0, TUNE.deck).map((i) => i.uid) }];
@@ -5380,13 +5492,14 @@ function migrate(s) {
   for (const k of Object.keys(s.rivals || {})) if (OPPONENTS[k]) out.rivals[k] = cleanMarbles(s.rivals[k]);
   if (out.shop && !(Array.isArray(out.shop.marbles) && out.shop.marbles.length === 6 && !out.shop.marbles.some((o) => o.sold || !o.inst || !MARBLES[o.inst.type]))) out.shop = null; // sold-out stock from before the shop restocked
   if (!(s.v >= 6)) for (const k of Object.keys(out.rivals)) if (+k >= out.tier % OPPONENTS.length && out.rivals[k].length <= TUNE.deck && !out.rivals[k].some((i) => i.yours)) delete out.rivals[k]; // from before their newest pouches: anyone you haven't faced yet gets dealt one
-  out.v = 7;
+  if (!(s.v >= 8) && out.rivals[7]) out.rivals[7] = out.rivals[7].filter((i) => i.yours); // the King has a new pouch. He keeps the ones he won from you
+  out.v = 8;
   return out;
 }
 
 // Per-person cloud save through the page's private db, so progress follows you across devices.
 const Cloud = {
-  state: 'off', doc: null, busy: false, dirty: false, timer: 0,
+  state: 'off', doc: null, home: null, owed: false, busy: false, dirty: false, timer: 0,
   async init() {
     if (!window.claude || typeof window.claude.use !== 'function') return;
     this.state = 'checking'; this.note();
@@ -5396,7 +5509,7 @@ const Cloud = {
       if (!user || !db) throw new Error('no db');
       const id = await user.id();
       if (!id) throw new Error('no id');
-      this.doc = db.doc('data/users/' + id + '/save');
+      this.doc = db.doc('data/users/' + id + '/save'); this.home = db.collection('data/users/' + id);
       const snap = await this.doc.get();
       clearTimeout(giveUp);
       if (snap && snap.exists) {
@@ -5407,6 +5520,7 @@ const Cloud = {
         }
       }
       this.state = 'ready'; this.note();
+      if (this.owed) this.moves();
       if (this.dirty) { this.dirty = false; this.queue(); }
     } catch (e) { clearTimeout(giveUp); this.state = 'off'; this.doc = null; this.note(); }
   },
@@ -5415,6 +5529,13 @@ const Cloud = {
     if (!this.doc) { this.dirty = true; return; }
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.flush(), 1200);
+  },
+  // Your matches, twenty to a document, next to the saved game: only you (and Claude, when you ask it to look) can read them
+  moves() {
+    if (!this.home) { this.owed = true; return; }
+    const { list, tag } = Moves.log, last = list[list.length - 1]; if (!last) return;
+    const k = Math.floor(last.n / 20), part = list.filter((q) => Math.floor(q.n / 20) === k);
+    this.home.doc(`moves-${tag}-${String(k).padStart(3, '0')}`).set({ matches: JSON.parse(JSON.stringify(part)) }).catch(() => { /* offline or refused; this device still has them */ });
   },
   async flush() {
     if (!this.doc) return;
@@ -5430,7 +5551,7 @@ const App = {
   screen: 'title', match: null, demo: null, last: 0, lastOpp: null, spoilSell: {}, deckView: null, sure: 0, fresh: -1, championNow: false, dirtySinceBoot: false,
   hasSave() { return !!(G && G.started); },
   save() { G.savedAt = Date.now(); this.dirtySinceBoot = true; Store.set(SAVE_KEY, G); Cloud.queue(); },
-  newGame() { const keep = { sound: Sound.on, diff: G ? G.diff : 'normal', started: true }; G = Object.assign(freshState(), keep); rollShop(); this.save(); },
+  newGame() { const keep = { sound: Sound.on, diff: G ? G.diff : 'normal', started: true }; G = Object.assign(freshState(), keep); Moves.newGame(); rollShop(); this.save(); },
   home() { Screens.show(this.broke() ? 'gameover' : 'hub'); },
 
   // ---------- your marbles: any number of them, and decks of 15 to play with ----------
@@ -5497,12 +5618,13 @@ const App = {
     requestAnimationFrame(() => { // the bars have their size now, so the ring can be fitted between them
       fitInsets();
       const m = this.match = new Match({ seed: newSeed(), marbles: this.deckMarbles(), opp });
-      Aim.start(m); UI.resetWords(m); UI.hud(m);
+      Aim.start(m); Moves.start(m, false); UI.resetWords(m); UI.hud(m);
     });
   },
   endMatch(r) {
     if (Free.on) { r.shots = Math.ceil(this.match.shots / 2); return Free.leave('freeover', r); } // turns alternate, and you go first
     FX.cinematic = false; FX.calm(); UI.hideBanner(); Tip.hide(); Street.reset();
+    Moves.end(r);
     this.spoilSell = {};
     this.championNow = false;
     const k = G.tier % OPPONENTS.length;
@@ -5543,7 +5665,7 @@ const App = {
   },
   leaveLesson(to) {
     Coach.stop(); Tip.hide(); UI.hideBanner(); FX.cinematic = false; FX.calm(); Street.reset(); Aim.drag = null;
-    this.match = null; document.body.classList.remove('lesson', 'teach-spin', 'teach-power', 'teach-tap');
+    this.match = null; document.body.classList.remove('lesson', 'teach-spin', 'teach-power', 'teach-tap', 'teach-round');
     this.startDemo(); Screens.show(to);
   },
   lessonOver() {
@@ -5581,7 +5703,7 @@ function frame(now) {
   App.last = now; View.dt = dt;
   FX.update(dt);
   FX.ambient(dt, PHYS.R * 1.8);
-  if (App.match) UI.tick();
+  if (App.match) { UI.tick(App.match); Moves.tick(App.match); }
   const m = App.match || App.demo;
   if (m) {
     const was = m.phase, step = Tip.paused(m) ? 0 : dt * FX.timeScale; // hit-stops and slow motion only change how fast time passes, never the result
@@ -5674,7 +5796,7 @@ function bindInput() {
     }
     const quiet = `<div class="row"><button class="btn" id="mHelp">How to play</button><button class="btn" id="mSnd">${Sound.on ? 'Turn sound off' : 'Turn sound on'}</button></div>`;
     Modal.open(Free.on ? `<h3>Paused</h3><p>It’s free play, so you can leave whenever you like. Nobody keeps anything.</p><div class="vs o">${styleRow(m.opp.style)}</div>
-      ${quiet}<div class="row"><button class="btn danger" id="mQuit">Leave</button><button class="btn go" id="mBack">Keep playing</button></div>` : `<h3>Paused</h3><p>Forfeiting counts as a loss: ${esc(m.opp.name)} keeps any marbles of yours they captured. You keep your ${plural(Math.max(0, m.v), 'point')}.</p>
+      ${quiet}<div class="row"><button class="btn danger" id="mQuit">Leave</button><button class="btn go" id="mBack">Keep playing</button></div>` : `<h3>Paused</h3><p>Forfeiting counts as a loss: ${esc(m.opp.name)} ${m.opp.plural ? 'keep' : 'keeps'} any marbles of yours they captured, and you get no points for this match.</p>
       <div class="vs o">${styleRow(m.opp.style)}</div>
       ${quiet}<div class="row"><button class="btn danger" id="mQuit">Forfeit</button><button class="btn go" id="mBack">Keep playing</button></div>`, (el) => {
       $('#mBack', el).onclick = () => Modal.close();
@@ -5697,7 +5819,7 @@ function bindInput() {
 function start(data) {
   const fromHot = data && data.save ? migrate(data.save) : null;
   G = fromHot || migrate(Store.get(SAVE_KEY)) || freshState();
-  Sound.on = G.sound !== false;
+  Sound.on = G.sound !== false; Moves.load();
   viewInit($('#cv'));
   bindInput();
   const ro = new ResizeObserver(() => { viewResize(); if (Coach.m) Coach.fit(); fitInsets(); });
@@ -5707,7 +5829,7 @@ function start(data) {
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save: G }));
   requestAnimationFrame((t) => { App.last = t; frame(t); });
   Cloud.init();
-  if (location.hash === '#test') window.__k = { SHOW, App, Free, Aim, View, Stage, Street, Tip, Coach, Lesson, FX, UI, PHYS, Sound, Sprites, Ball, pictureOf: marblePicture, DATA, MARBLES, OPPONENTS, toWorld, worldToScreen, mkInst, bodyFromInst, instR, stockUp, bestDeck, settleUp, migrate, Screens, portraitSVG, buildBackground, get G() { return G; } };
+  if (location.hash === '#test') window.__k = { SHOW, App, Free, Moves, Aim, View, Stage, Street, Tip, Coach, Lesson, FX, UI, PHYS, Sound, Sprites, Ball, pictureOf: marblePicture, DATA, MARBLES, OPPONENTS, toWorld, worldToScreen, mkInst, bodyFromInst, instR, stockUp, bestDeck, settleUp, migrate, Screens, portraitSVG, buildBackground, get G() { return G; } };
 }
 
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
