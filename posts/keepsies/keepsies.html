@@ -4887,7 +4887,7 @@ const Screens = {
     const theirs = opp.marbles.slice().sort((a, b) => (b.yours ? 1 : 0) - (a.yours ? 1 : 0) || byWorthThenName(a, b)).map((i) => `<li class="${i.yours ? 'yours' : ''}" title="${esc(fullName(i))}">${mbHTML(i, 27)}</li>`).join('');
     const play = short ? `<button class="btn go big" data-a="shop">Buy ${plural(short, 'marble')} to play<small>You need ${TUNE.deck} and you have ${G.coll.length}</small></button>`
       : gap ? `<button class="btn go big" data-a="deck">Finish your pouch<small>${TUNE.deck - gap} of ${TUNE.deck} marbles picked</small></button>`
-        : `<button class="btn go big" data-a="play">Play match<small>${opp.reward} points if you win</small></button>`;
+        : `<button class="btn go big" data-a="play">Play match<small>${opp.reward} bonus points if you win</small></button>`;
     const up = App.upgrades(), one = up.length === 1;
     const nudge = up.length ? `<section class="nudge"><div class="ups">${up.slice(0, 6).map((i) => mbHTML(i, 32)).join('')}${up.length > 6 ? `<b>+${up.length - 6}</b>` : ''}</div>
         <p><b>${one ? `${esc(fullName(up[0]))} has a power` : `${up.length} marbles with powers`}</b> ${one ? 'and is' : 'are'} sitting in your spares.</p>
@@ -5031,7 +5031,7 @@ const Screens = {
     return `<div class="res lose"><div class="portrait sm">${portraitSVG(opp.face)}</div><h2>${name} ${verb('wins', 'win')}</h2>
       <p>${r.reason === 'all marbles' ? 'They took every last marble you had.' : r.reason === 'forfeit' ? 'You forfeited.' : `You were ${plural(by, 'point')} short.`}</p>${r.reason === 'forfeit' ? '' : boardHTML(r, esc(opp.short))}
       ${r.lost.length ? `<h3 class="h">${name} ${verb('keeps', 'keep')} ${r.lost.length} of your marbles</h3><div class="spoils">${lost}</div><p class="muted">Watch for them in ${possessive(name)} pouch next time. Win and you can take them back.</p>${refill}` : '<p class="muted">They didn’t take any of your marbles.</p>'}
-      ${r.pay ? `<p class="champ">+${plural(r.pay, 'point')} for the ones you scored.</p>` : ''}
+      ${r.pay ? `<p class="champ">You keep the ${plural(r.pay, 'point')} you scored.</p>` : ''}
       ${short && !App.broke() ? `<p class="champ">Buy ${plural(short, 'more marble', 'more marbles')} to play again.</p>` : ''}
       <button class="btn go big" data-a="collect">Continue</button></div>`;
   },
@@ -5392,7 +5392,8 @@ const Moves = {
   load() {
     const s = Store.get(MOVES_KEY) || {}, tag = typeof s.tag === 'string' ? s.tag : Math.random().toString(36).slice(2, 6);
     this.log = { tag, game: s.game | 0 || 1, next: s.next | 0, name: typeof s.name === 'string' ? s.name : '', list: Array.isArray(s.list) ? s.list : [] }; // game: which new game this is, since people pass a phone around
-    const half = Store.get(HALF_KEY); if (half && Array.isArray(half.shots) && half.shots.length) this.keep({ ...half, won: null, why: 'left' });
+    const half = Store.get(HALF_KEY); if (!half) return;
+    if (Array.isArray(half.shots) && half.shots.length) this.keep({ ...half, won: null, why: 'left' });
     Store.set(HALF_KEY, null);
   },
   newGame() { if (this.log.list.some((q) => q.game === this.log.game)) this.log.game++; this.save(); },
